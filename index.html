@@ -416,6 +416,7 @@
       try { if (typeof stopHomophonicRoleGame === 'function') stopHomophonicRoleGame(); } catch (e) {}
       try { if (typeof stopPolyphonicWeaveGame === 'function') stopPolyphonicWeaveGame(); } catch (e) {}
       try { if (typeof stopEvhGuitarGame === 'function') stopEvhGuitarGame(); } catch (e) {}
+      try { if (typeof stopSemiquaverTapGame === 'function') stopSemiquaverTapGame(); } catch (e) {}
     }
 
     window.app = {
@@ -1006,6 +1007,12 @@
       }
       if (type === 'quavers') {
         return `<svg viewBox="0 0 80 80" class="${sizeClass} mx-auto" fill="none"><line x1="28" y1="16" x2="28" y2="58" stroke="currentColor" stroke-width="3.2"/><line x1="60" y1="16" x2="60" y2="58" stroke="currentColor" stroke-width="3.2"/><rect x="26.5" y="13" width="35" height="7" rx="1.5" fill="currentColor"/><ellipse cx="20" cy="60" rx="9.5" ry="7" transform="rotate(-22 20 60)" fill="currentColor"/><ellipse cx="52" cy="60" rx="9.5" ry="7" transform="rotate(-22 52 60)" fill="currentColor"/></svg>`;
+      }
+      if (type === 'semiquaver') {
+        return `<svg viewBox="0 0 64 80" class="${sizeClass} mx-auto" fill="none"><line x1="32" y1="12" x2="32" y2="58" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M32 14 C44 18, 49 28, 42 36 C44 28, 39 23, 32 22 Z" fill="currentColor"/><path d="M32 26 C44 30, 49 40, 42 48 C44 40, 39 35, 32 34 Z" fill="currentColor"/><ellipse cx="22" cy="60" rx="10.5" ry="7.5" transform="rotate(-22 22 60)" fill="currentColor"/></svg>`;
+      }
+      if (type === 'semiquavers4') {
+        return `<svg viewBox="0 0 128 80" class="${sizeClass} mx-auto" fill="none"><line x1="22" y1="16" x2="22" y2="58" stroke="currentColor" stroke-width="3"/><line x1="52" y1="16" x2="52" y2="58" stroke="currentColor" stroke-width="3"/><line x1="82" y1="16" x2="82" y2="58" stroke="currentColor" stroke-width="3"/><line x1="112" y1="16" x2="112" y2="58" stroke="currentColor" stroke-width="3"/><rect x="20.5" y="13" width="93" height="6.5" rx="1.2" fill="currentColor"/><rect x="20.5" y="23.5" width="93" height="6.5" rx="1.2" fill="currentColor"/><ellipse cx="14.5" cy="60" rx="8.5" ry="6.2" transform="rotate(-22 14.5 60)" fill="currentColor"/><ellipse cx="44.5" cy="60" rx="8.5" ry="6.2" transform="rotate(-22 44.5 60)" fill="currentColor"/><ellipse cx="74.5" cy="60" rx="8.5" ry="6.2" transform="rotate(-22 74.5 60)" fill="currentColor"/><ellipse cx="104.5" cy="60" rx="8.5" ry="6.2" transform="rotate(-22 104.5 60)" fill="currentColor"/></svg>`;
       }
       if (type === 'minim') {
         return `<svg viewBox="0 0 60 80" class="${sizeClass} mx-auto" fill="none"><line x1="36" y1="14" x2="36" y2="56" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="26" cy="58" rx="11" ry="7.5" transform="rotate(-22 26 58)" stroke="currentColor" stroke-width="3.5"/></svg>`;
@@ -3153,6 +3160,99 @@
               { q: 'Which single note completely fills one full bar of 4/4 time?', options: ['A semibreve (4 beats)', 'A dotted minim (3 beats)', 'A minim (2 beats)', 'Paired quavers (1 beat)'], correct: 0 },
               { q: 'Which dance style is most famously associated with the "ONE-two-three" feel of 3/4 time?', options: ['A Waltz', 'A Military March', 'A Crotchet Rest', 'A Fermata'], correct: 0 },
               { q: 'In 2/4 time, which single note fills one complete bar?', options: ['A minim (2 beats)', 'A semibreve (4 beats)', 'A dotted minim (3 beats)', 'A single quaver (1/2 beat)'], correct: 0 }
+            ]
+          },
+          {
+            level: 4,
+            title: 'Level 4: Semiquavers',
+            lessons: [
+              {
+                lessonNum: 1,
+                title: 'Lesson 1: The Semiquaver & Groups of Four',
+                summary: 'Learn the 1/4-beat semiquaver (double tail) and how a beamed group of four semiquavers equals 1 crotchet beat ("1 e & a").',
+                toolType: 'semiquaverTapGame',
+                contentHtml: `
+                  <div class="rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 p-6 text-white shadow-md">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-widest text-amber-200 mb-2">Duration Level 4 • Fast Subdivisions</span>
+                        <h3 class="text-xl sm:text-2xl font-black">Meet the Semiquaver (Sixteenth Note)</h3>
+                        <p class="text-xs sm:text-sm text-indigo-50 mt-1.5 leading-relaxed max-w-2xl">
+                          A <strong>Semiquaver</strong> is worth exactly <strong>¼ of a beat</strong>—half the length of a quaver! When musicians group <strong>4 semiquavers</strong> together with a <strong>double beam</strong>, they fit neatly inside <strong>1 single crotchet beat</strong>, counted <strong>"1 e &amp; a"</strong> (or <em>"ti-ka ti-ka"</em>).
+                        </p>
+                      </div>
+                      <div class="shrink-0 bg-white/15 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/25">
+                        <div class="text-2xl font-black text-amber-300">4 = 1 Beat</div>
+                        <div class="text-[11px] font-bold text-indigo-50 mt-0.5">¼ + ¼ + ¼ + ¼<br/>= 1 Crotchet</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3">
+                    <!-- Single Semiquaver Card -->
+                    <div class="p-5 rounded-3xl bg-indigo-50 border-2 border-indigo-200 space-y-3 shadow-sm flex flex-col justify-between">
+                      <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                          <span class="px-2.5 py-1 rounded-full bg-indigo-600 text-white text-[10px] font-black uppercase">1. Single Semiquaver</span>
+                          <span class="text-xs font-black text-indigo-700">¼ Beat</span>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-indigo-100 p-4 text-slate-900 shadow-inner">
+                          ${renderEngravedNoteDarkSVG('semiquaver', 'w-16 h-20')}
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700">
+                          <li>Solid black notehead, vertical stem, and <strong>TWO wavy tails (flags)</strong> on the right side.</li>
+                          <li>Worth <strong>¼ of a crotchet beat</strong> (twice as fast as a quaver).</li>
+                        </ul>
+                      </div>
+                      <button type="button" onclick="playSemiquaverDemo('single')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-black text-xs shadow transition-all">
+                        <i class="fa-solid fa-volume-high mr-1.5"></i> Hear Single Semiquaver
+                      </button>
+                    </div>
+
+                    <!-- Group of 4 Semiquavers Card -->
+                    <div class="p-5 rounded-3xl bg-violet-50 border-2 border-violet-200 space-y-3 shadow-sm flex flex-col justify-between">
+                      <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                          <span class="px-2.5 py-1 rounded-full bg-violet-600 text-white text-[10px] font-black uppercase">2. Group of Four</span>
+                          <span class="text-xs font-black text-violet-700">= 1 Crotchet Beat</span>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-violet-100 p-4 text-slate-900 shadow-inner space-y-2">
+                          <div class="flex items-center justify-center gap-4">
+                            <div class="text-center">
+                              ${renderEngravedNoteDarkSVG('semiquavers4', 'w-28 h-20')}
+                              <div class="text-[11px] font-black text-violet-700 tracking-widest mt-1">1 &nbsp; e &nbsp; &amp; &nbsp; a</div>
+                            </div>
+                            <span class="text-2xl font-black text-slate-400">=</span>
+                            <div class="text-center">
+                              ${renderEngravedNoteDarkSVG('crotchet', 'w-14 h-20')}
+                              <div class="text-[11px] font-black text-indigo-700 mt-1">1 Beat</div>
+                            </div>
+                          </div>
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700">
+                          <li>Connected by <strong>TWO thick parallel beams</strong> across the top.</li>
+                          <li>All 4 notes are played evenly inside <strong>1 single beat</strong>!</li>
+                        </ul>
+                      </div>
+                      <button type="button" onclick="playSemiquaverDemo('group4')" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 active:scale-95 text-white font-black text-xs shadow transition-all">
+                        <i class="fa-solid fa-volume-high mr-1.5"></i> Hear 4 Semiquavers = 1 Beat
+                      </button>
+                    </div>
+                  </div>
+                `
+              }
+            ],
+            testQuestions: [
+              { q: 'How many beats is a single Semiquaver worth?', options: ['1/4 of a beat', '1/2 of a beat', '1 full beat', '2 beats'], correct: 0 },
+              { q: 'How many tails (flags) does a single Semiquaver have?', options: ['Two tails', 'One tail', 'Three tails', 'No tails'], correct: 0 },
+              { q: 'How many semiquavers equal ONE crotchet (1 beat)?', options: ['4 semiquavers', '2 semiquavers', '3 semiquavers', '8 semiquavers'], correct: 0 },
+              { q: 'How are four semiquavers joined together in sheet music?', options: ['With TWO parallel horizontal beams', 'With one single beam', 'With a curved tie', 'With a dotted line'], correct: 0 },
+              { q: 'How do musicians commonly count a group of 4 semiquavers on Beat 1?', options: ['"1 e & a"', '"1 &"', '"1 - 2 - 3 - 4"', '"1, 2"'], correct: 0 },
+              { q: 'How many semiquavers equal ONE quaver (1/2 beat)?', options: ['2 semiquavers', '4 semiquavers', '1 semiquaver', '8 semiquavers'], correct: 0 },
+              { q: 'In 4/4 time, how many total semiquavers can fit into ONE complete bar?', options: ['16 semiquavers (4 groups of 4)', '8 semiquavers', '4 semiquavers', '12 semiquavers'], correct: 0 },
+              { q: 'Which side of the stem do the two tails of a single semiquaver ALWAYS go on?', options: ['The right side', 'The left side', 'One on each side', 'Inside the notehead'], correct: 0 },
+              { q: 'Which note value is TWICE as fast as a quaver?', options: ['Semiquaver', 'Crotchet', 'Minim', 'Semibreve'], correct: 0 },
+              { q: 'What is another common name for a Semiquaver?', options: ['Sixteenth note', 'Eighth note', 'Quarter note', 'Half note'], correct: 0 }
             ]
           }
         ]
@@ -5605,6 +5705,7 @@
       else if (lesson.toolType === 'restMatcherGame') mountEmbeddedRestMatcherGame(toolBox);
       else if (lesson.toolType === 'simpleTimeSigLab') mountEmbeddedSimpleTimeSigLab(toolBox);
       else if (lesson.toolType === 'barlineBuilderGame') mountEmbeddedBarlineBuilderGame(toolBox);
+      else if (lesson.toolType === 'semiquaverTapGame') mountEmbeddedSemiquaverTapGame(toolBox);
       else if (lesson.toolType === 'pitchWaveGame') mountEmbeddedPitchWaveGame(toolBox);
       else if (lesson.toolType === 'melodicContourGame') mountEmbeddedMelodicContourGame(toolBox);
       else if (lesson.toolType === 'pitchKeyboard') mountEmbeddedPitchKeyboard(toolBox);
@@ -6946,7 +7047,7 @@
     // Global Spacebar handler for rhythm games
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Space') {
-        if (beatTapState.running || crotchetGameState.running || quaverGameState.running || longNoteState.running || metronomeGameState.running || evhGuitarState.running) {
+        if (beatTapState.running || crotchetGameState.running || quaverGameState.running || longNoteState.running || metronomeGameState.running || evhGuitarState.running || semiquaverTapState.running) {
           e.preventDefault();
         }
         if (!e.repeat) {
@@ -6956,6 +7057,7 @@
           else if (longNoteState.running) beginLongNoteHold();
           else if (metronomeGameState.running) handleMetronomeHit();
           else if (evhGuitarState.running) handleEvhGuitarHit();
+          else if (semiquaverTapState.running) handleSemiquaverTap();
         }
       }
     });
@@ -14566,541 +14668,437 @@
     }
 
     // ==========================================
-    // TEXTURE LEVEL 2, LESSON 3: POLYPHONIC TEXTURE (DEMOS & 3-WAY TEXTURE SHOWDOWN)
+    // DURATION LEVEL 4, LESSON 1: SEMIQUAVERS DEMO & ANTI-CHEAT 4/4 TAPPING GAME
     // ==========================================
-    const polyphonicShowdownPuzzles = [
-      {
-        title: 'Frère Jacques Canon',
-        texture: 'polyphonic',
-        subLabel: 'Imitative Polyphony (Round)',
-        explanation: 'Voice 2 enters two beats after Voice 1 with the same melody, creating two independent overlapping melodic lines!',
-        trackA: { name: 'Bright Flute', wave: 'sine', vol: 0.25, notes: [523.25, 587.33, 659.25, 523.25, 659.25, 698.46, 783.99, 783.99] },
-        trackB: { name: 'Warm Clarinet', wave: 'triangle', vol: 0.25, notes: [0, 0, 523.25, 587.33, 659.25, 523.25, 659.25, 698.46] },
-        chords: null
-      },
-      {
-        title: 'Bach Baroque Weave',
-        texture: 'polyphonic',
-        subLabel: 'Independent Counterpoint',
-        explanation: 'The upper Harpsichord rises while the lower Cello moves in a completely different, equally active melody!',
-        trackA: { name: 'Harpsichord High', wave: 'triangle', vol: 0.24, notes: [523.25, 587.33, 659.25, 783.99, 698.46, 659.25, 587.33, 523.25] },
-        trackB: { name: 'Cello Counter-Melody', wave: 'sawtooth', vol: 0.14, notes: [392.00, 329.63, 293.66, 261.63, 293.66, 329.63, 392.00, 329.63] },
-        chords: null
-      },
-      {
-        title: 'Unison Choir Chant',
-        texture: 'monophonic',
-        subLabel: 'Unison Monophony',
-        explanation: 'Both instruments play the exact same melody in lockstep unison with no chords or second tune — that is Monophonic!',
-        trackA: { name: 'Lead Flute', wave: 'sine', vol: 0.24, notes: [440.00, 493.88, 523.25, 587.33, 523.25, 493.88, 440.00, 440.00] },
-        trackB: { name: 'Unison Violin', wave: 'triangle', vol: 0.22, notes: [440.00, 493.88, 523.25, 587.33, 523.25, 493.88, 440.00, 440.00] },
-        chords: null
-      },
-      {
-        title: 'Pop Vocal & Piano Chords',
-        texture: 'homophonic',
-        subLabel: 'Melody + Accompaniment',
-        explanation: 'One main melody sings on top while warm block chords support it underneath — that is Homophonic!',
-        trackA: { name: 'Lead Singer Synth', wave: 'triangle', vol: 0.26, notes: [659.25, 659.25, 783.99, 659.25, 587.33, 523.25, 587.33, 523.25] },
-        trackB: null,
-        chords: { name: 'Piano Chords', seq: [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]] }
-      },
-      {
-        title: 'Row Your Boat Round',
-        texture: 'polyphonic',
-        subLabel: 'Imitative Polyphony (Round)',
-        explanation: 'The second voice chases the first voice with staggered entries, weaving two melodies together — Polyphonic!',
-        trackA: { name: 'Voice 1 (Flute)', wave: 'sine', vol: 0.25, notes: [523.25, 523.25, 587.33, 659.25, 659.25, 587.33, 659.25, 783.99] },
-        trackB: { name: 'Voice 2 (Oboe)', wave: 'square', vol: 0.12, notes: [0, 0, 523.25, 523.25, 587.33, 659.25, 659.25, 587.33] },
-        chords: null
-      },
-      {
-        title: 'Jazz Duet Counterpoint',
-        texture: 'polyphonic',
-        subLabel: 'Independent Counterpoint',
-        explanation: 'The Trumpet and Saxophone improvise two distinct, equally important melodies simultaneously — Polyphonic!',
-        trackA: { name: 'Solo Trumpet', wave: 'square', vol: 0.13, notes: [587.33, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33] },
-        trackB: { name: 'Walking Sax Line', wave: 'triangle', vol: 0.24, notes: [293.66, 329.63, 392.00, 440.00, 392.00, 349.23, 329.63, 293.66] },
-        chords: null
-      },
-      {
-        title: 'Folk Tune & Guitar Chords',
-        texture: 'homophonic',
-        subLabel: 'Melody + Accompaniment',
-        explanation: 'A clear flute melody floats above steady supporting harmony chords — Homophonic!',
-        trackA: { name: 'Folk Flute', wave: 'sine', vol: 0.26, notes: [523.25, 587.33, 659.25, 523.25, 587.33, 659.25, 783.99, 659.25] },
-        trackB: null,
-        chords: { name: 'Guitar Strum Chords', seq: [[261.63, 329.63, 392.00], [196.00, 246.94, 293.66], [174.61, 220.00, 261.63], [261.63, 329.63, 392.00]] }
-      },
-      {
-        title: 'Lone Bugle Call',
-        texture: 'monophonic',
-        subLabel: 'Solo Monophony',
-        explanation: 'One single unaccompanied melodic line playing all by itself — Monophonic!',
-        trackA: { name: 'Solo Bugle', wave: 'triangle', vol: 0.28, notes: [392.00, 523.25, 659.25, 523.25, 659.25, 783.99, 659.25, 523.25] },
-        trackB: null,
-        chords: null
-      }
-    ];
-
-    let polyphonicDemoTimers = [];
-    let polyphonicRoundBuilderState = {
-      tuneId: 'frere',
-      voices: [true, true, false], // Voice 1 (Beat 1), Voice 2 (Beat 3), Voice 3 (Beat 5)
-      playing: false,
-      activeStep: -1,
-      timers: []
-    };
-    const polyphonicRoundTunes = {
-      frere: {
-        name: 'Frère Jacques',
-        notes: [523.25, 587.33, 659.25, 523.25, 659.25, 698.46, 783.99, 783.99]
-      },
-      row: {
-        name: 'Row, Row, Row Your Boat',
-        notes: [523.25, 523.25, 587.33, 659.25, 659.25, 587.33, 659.25, 783.99]
-      }
-    };
-    let polyphonicWeaveState = {
-      round: 1,
-      totalRounds: 8,
-      score: 0,
-      queue: [],
-      puzzle: null,
-      playingMode: null, // null | 'mix' | 'trackA' | 'trackB'
-      answered: false,
-      selectedTexture: null,
-      lastCorrect: false,
-      completed: false,
-      timers: []
-    };
-
-    function clearPolyphonicTimers() {
-      if (polyphonicDemoTimers.length) {
-        polyphonicDemoTimers.forEach(t => clearTimeout(t));
-        polyphonicDemoTimers = [];
-      }
-      if (polyphonicRoundBuilderState.timers && polyphonicRoundBuilderState.timers.length) {
-        polyphonicRoundBuilderState.timers.forEach(t => clearTimeout(t));
-        polyphonicRoundBuilderState.timers = [];
-      }
-      polyphonicRoundBuilderState.playing = false;
-      polyphonicRoundBuilderState.activeStep = -1;
-      if (polyphonicWeaveState.timers && polyphonicWeaveState.timers.length) {
-        polyphonicWeaveState.timers.forEach(t => clearTimeout(t));
-        polyphonicWeaveState.timers = [];
-      }
-    }
-
-    function stopPolyphonicWeaveGame() {
-      clearPolyphonicTimers();
-      polyphonicWeaveState.playingMode = null;
-    }
-
-    function togglePolyphonicBuilderVoice(voiceIdx) {
-      polyphonicRoundBuilderState.voices[voiceIdx] = !polyphonicRoundBuilderState.voices[voiceIdx];
-      renderPolyphonicWeaveUI(document.getElementById('embedded-tool-container'));
-    }
-
-    function selectPolyphonicBuilderTune(tuneId) {
-      stopPolyphonicWeaveGame();
-      polyphonicRoundBuilderState.tuneId = tuneId;
-      renderPolyphonicWeaveUI(document.getElementById('embedded-tool-container'));
-    }
-
-    function playPolyphonicRoundBuilder() {
-      const b = polyphonicRoundBuilderState;
-      const activeCount = b.voices.filter(Boolean).length;
-      if (activeCount === 0) {
-        showAppModal('No Voices Active', 'Switch at least one voice ON in the Polyphonic Round Builder to hear it!', false);
+    function playSemiquaverDemo(mode) {
+      if (mode === 'single') {
+        playTonePitch(659.25, 0.08, 0.34, 'triangle');
         return;
       }
-      stopPolyphonicWeaveGame();
-      b.playing = true;
-      b.activeStep = 0;
-      renderPolyphonicWeaveUI(document.getElementById('embedded-tool-container'));
-
-      const tune = polyphonicRoundTunes[b.tuneId] || polyphonicRoundTunes.frere;
-      const voiceSpecs = [
-        { offset: 0, wave: 'sine',     vol: 0.24 },
-        { offset: 2, wave: 'triangle', vol: 0.22 },
-        { offset: 4, wave: 'square',   vol: 0.10 }
-      ];
-      const stepMs = 310;
-      const totalSteps = tune.notes.length + 4;
-
-      for (let step = 0; step < totalSteps; step++) {
-        const t = setTimeout(() => {
-          b.activeStep = step;
-          voiceSpecs.forEach((vs, vIdx) => {
-            if (!b.voices[vIdx]) return;
-            const noteIdx = step - vs.offset;
-            if (noteIdx >= 0 && noteIdx < tune.notes.length) {
-              playTonePitch(tune.notes[noteIdx], 0.27, vs.vol, vs.wave);
-            }
-          });
-          // Update playhead indicator without full re-render flicker
-          for (let s = 0; s < totalSteps; s++) {
-            const cell = document.getElementById(`poly-step-col-${s}`);
-            if (cell) {
-              cell.className = s === step
-                ? 'h-2 rounded-full bg-amber-400 transition-all'
-                : 'h-2 rounded-full bg-slate-800 transition-all';
-            }
-          }
-        }, step * stepMs);
-        b.timers.push(t);
+      // Hear 1 crotchet pulse followed by 4 even semiquavers (1 e & a) + final beat 2
+      const beatMs = 720;
+      const subMs = beatMs / 4;
+      playTonePitch(440, 0.22, 0.3, 'sine'); // Reference 1-beat crotchet
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          playTonePitch(i === 0 ? 783.99 : 659.25, 0.09, 0.34, 'triangle');
+        }, beatMs + i * subMs);
       }
-
-      b.timers.push(setTimeout(() => {
-        b.playing = false;
-        b.activeStep = -1;
-        renderPolyphonicWeaveUI(document.getElementById('embedded-tool-container'));
-      }, totalSteps * stepMs + 140));
+      setTimeout(() => playTonePitch(523.25, 0.22, 0.3, 'triangle'), beatMs * 2);
     }
 
-    function playPolyphonicDemoExample(mode) {
-      clearPolyphonicTimers();
-      if (mode === 'round') {
-        const tune = [523.25, 587.33, 659.25, 523.25, 659.25, 698.46, 783.99, 783.99];
-        const stepMs = 310;
-        tune.forEach((f, idx) => {
-          // Voice 1 starts immediately
-          polyphonicDemoTimers.push(setTimeout(() => playTonePitch(f, 0.27, 0.24, 'sine'), idx * stepMs));
-          // Voice 2 enters 2 beats later in canon!
-          polyphonicDemoTimers.push(setTimeout(() => playTonePitch(f, 0.27, 0.22, 'triangle'), (idx + 2) * stepMs));
-        });
-      } else {
-        // Two independent melodies moving in contrary motion
-        const melA = [523.25, 587.33, 659.25, 783.99, 698.46, 659.25, 587.33, 523.25];
-        const melB = [392.00, 329.63, 293.66, 261.63, 293.66, 329.63, 392.00, 329.63];
-        const stepMs = 320;
-        melA.forEach((f, idx) => {
-          polyphonicDemoTimers.push(setTimeout(() => {
-            playTonePitch(f, 0.28, 0.24, 'triangle');
-            playTonePitch(melB[idx], 0.28, 0.14, 'sawtooth');
-          }, idx * stepMs));
-        });
+    const semiquaverBarRounds = [
+      { round: 1, bpm: 60, label: 'Warm-Up',        beats: ['semiquavers4', 'crotchet', 'semiquavers4', 'crotchet'] },
+      { round: 2, bpm: 64, label: 'Beat Flip',      beats: ['crotchet', 'semiquavers4', 'crotchet', 'semiquavers4'] },
+      { round: 3, bpm: 68, label: 'Watch the Rest', beats: ['semiquavers4', 'rest', 'semiquavers4', 'crotchet'] },
+      { round: 4, bpm: 72, label: 'Double Burst',   beats: ['semiquavers4', 'semiquavers4', 'crotchet', 'rest'] },
+      { round: 5, bpm: 75, label: 'Middle Groove',  beats: ['crotchet', 'semiquavers4', 'semiquavers4', 'crotchet'] },
+      { round: 6, bpm: 78, label: '4/4 Finale!',    beats: ['semiquavers4', 'semiquavers4', 'rest', 'semiquavers4'] }
+    ];
+
+    let semiquaverTapState = {
+      running: false,
+      phase: 'idle', // 'idle' | 'countin' | 'playing' | 'roundEnd' | 'done'
+      round: 1,
+      totalRounds: semiquaverBarRounds.length,
+      score: 0,
+      tokensEarned: 0,
+      activeBeat: -1,
+      activeSub: -1,
+      expectedEvents: [], // [{ beatIdx, subIdx, time, hit }]
+      hitCount: 0,
+      extraBadTaps: 0,
+      countInTaps: 0,
+      spamFlagged: false,
+      lastTapTime: 0,
+      roundPassed: false,
+      feedback: 'Click "Hear Bar Example" to listen, then click "Start Round" and tap SPACEBAR on every written note!',
+      timers: []
+    };
+
+    function clearSemiquaverTimers() {
+      if (semiquaverTapState.timers && semiquaverTapState.timers.length) {
+        semiquaverTapState.timers.forEach(t => clearTimeout(t));
+      }
+      semiquaverTapState.timers = [];
+    }
+
+    function stopSemiquaverTapGame() {
+      clearSemiquaverTimers();
+      semiquaverTapState.running = false;
+      if (semiquaverTapState.phase === 'countin' || semiquaverTapState.phase === 'playing') {
+        semiquaverTapState.phase = 'idle';
       }
     }
 
-    function buildPolyphonicRevealSVG(puzzle) {
-      if (!puzzle) return '';
-      const mapY = (f) => {
-        const norm = Math.max(0, Math.min(1, (f - 240) / 680));
-        return (84 - norm * 66).toFixed(1);
-      };
-      const buildLine = (notes, color) => {
-        const segs = [];
-        notes.forEach((f, i) => {
-          if (f > 0) {
-            const x = (24 + (i / Math.max(1, notes.length - 1)) * 272).toFixed(1);
-            segs.push(`${x},${mapY(f)}`);
-          }
-        });
-        if (!segs.length) return '';
-        return `<polyline points="${segs.join(' ')}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
-      };
-
-      const chordBlocks = puzzle.chords
-        ? [0, 1, 2, 3].map(i => `<rect x="${22 + i * 72}" y="58" width="58" height="24" rx="6" fill="#6366f1" fill-opacity="0.45" stroke="#818cf8" stroke-width="1.5"/>`).join('')
-        : '';
-
-      const lineA = puzzle.trackA ? buildLine(puzzle.trackA.notes, '#fbbf24') : '';
-      const lineB = puzzle.trackB ? buildLine(puzzle.trackB.notes, puzzle.texture === 'monophonic' ? '#f472b6' : '#22d3ee') : '';
-
-      return `
-        <svg viewBox="0 0 320 98" class="w-full h-24 bg-slate-950 rounded-2xl border border-slate-800">
-          <line x1="16" y1="26" x2="304" y2="26" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
-          <line x1="16" y1="50" x2="304" y2="50" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
-          <line x1="16" y1="74" x2="304" y2="74" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
-          ${chordBlocks}
-          ${lineB}
-          ${lineA}
-        </svg>
-      `;
-    }
-
-    function setupPolyphonicRound() {
-      stopPolyphonicWeaveGame();
-      const st = polyphonicWeaveState;
-      st.puzzle = st.queue[st.round - 1] || polyphonicShowdownPuzzles[0];
-      st.answered = false;
-      st.selectedTexture = null;
-      st.lastCorrect = false;
-      st.playingMode = null;
-    }
-
-    function mountEmbeddedPolyphonicWeaveGame(target) {
+    function mountEmbeddedSemiquaverTapGame(target) {
       if (!target) target = document.getElementById('embedded-tool-container');
       if (!target) return;
-      stopPolyphonicWeaveGame();
-      const shuffled = [...polyphonicShowdownPuzzles].sort(() => Math.random() - 0.5);
-      polyphonicWeaveState = {
+      stopSemiquaverTapGame();
+      semiquaverTapState = {
+        running: false,
+        phase: 'idle',
         round: 1,
-        totalRounds: 8,
+        totalRounds: semiquaverBarRounds.length,
         score: 0,
-        queue: shuffled,
-        puzzle: null,
-        playingMode: null,
-        answered: false,
-        selectedTexture: null,
-        lastCorrect: false,
-        completed: false,
+        tokensEarned: 0,
+        activeBeat: -1,
+        activeSub: -1,
+        expectedEvents: [],
+        hitCount: 0,
+        extraBadTaps: 0,
+        countInTaps: 0,
+        spamFlagged: false,
+        lastTapTime: 0,
+        roundPassed: false,
+        feedback: 'Click "Hear Bar Example" first, then press "Start Round" and tap SPACEBAR in time with the 4-semiquaver groups!',
         timers: []
       };
-      setupPolyphonicRound();
-      renderPolyphonicWeaveUI(target);
+      renderSemiquaverTapUI(target);
     }
 
-    function playPolyphonicRoundAudio(mode) {
-      const st = polyphonicWeaveState;
-      const p = st.puzzle;
-      if (!p) return;
-      stopPolyphonicWeaveGame();
-      st.playingMode = mode;
-      renderPolyphonicWeaveUI(document.getElementById('embedded-tool-container'));
+    function playSemiquaverBarExample() {
+      const st = semiquaverTapState;
+      if (st.running) return;
+      clearSemiquaverTimers();
+      const cfg = semiquaverBarRounds[st.round - 1] || semiquaverBarRounds[0];
+      const beatMs = Math.round(60000 / cfg.bpm);
+      const subMs = beatMs / 4;
 
-      const stepMs = 310;
-      const playA = (mode === 'mix' || mode === 'trackA') && p.trackA;
-      const playB = (mode === 'mix' || mode === 'trackB') && p.trackB;
-      const playChords = (mode === 'mix' || mode === 'trackB') && p.chords;
-
-      for (let i = 0; i < 8; i++) {
-        const t = setTimeout(() => {
-          if (playA && p.trackA.notes[i]) {
-            playTonePitch(p.trackA.notes[i], 0.27, p.trackA.vol, p.trackA.wave);
+      cfg.beats.forEach((bType, bIdx) => {
+        const bStart = bIdx * beatMs;
+        // Subtle background pulse on each beat
+        st.timers.push(setTimeout(() => playDrumSound('kick'), bStart));
+        if (bType === 'semiquavers4') {
+          for (let s = 0; s < 4; s++) {
+            st.timers.push(setTimeout(() => {
+              playTonePitch(s === 0 ? 783.99 : 659.25, 0.08, 0.3, 'triangle');
+            }, bStart + s * subMs));
           }
-          if (playB && p.trackB.notes[i]) {
-            playTonePitch(p.trackB.notes[i], 0.27, p.trackB.vol, p.trackB.wave);
-          }
-          if (playChords && i % 2 === 0) {
-            const ch = p.chords.seq[Math.floor(i / 2)];
-            if (ch) ch.forEach(cf => playTonePitch(cf, 0.56, 0.085, 'sine'));
-          }
-        }, i * stepMs);
-        st.timers.push(t);
-      }
-
-      st.timers.push(setTimeout(() => {
-        st.playingMode = null;
-        renderPolyphonicWeaveUI(document.getElementById('embedded-tool-container'));
-      }, 8 * stepMs + 120));
+        } else if (bType === 'crotchet') {
+          st.timers.push(setTimeout(() => playTonePitch(523.25, 0.22, 0.3, 'triangle'), bStart));
+        }
+      });
     }
 
-    function guessPolyphonicTexture(choice) {
-      const st = polyphonicWeaveState;
-      if (st.answered || st.completed || !st.puzzle) return;
-      stopPolyphonicWeaveGame();
+    function startSemiquaverTapRound(advanceNext = false) {
+      clearSemiquaverTimers();
+      if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+      const st = semiquaverTapState;
 
-      st.answered = true;
-      st.selectedTexture = choice;
-      st.lastCorrect = (st.puzzle.texture === choice);
-
-      if (st.lastCorrect) {
-        st.score++;
-        addTokens(1);
-        playTonePitch(659.25, 0.16, 0.34, 'triangle');
-        setTimeout(() => playTonePitch(880, 0.24, 0.34, 'triangle'), 130);
-      } else {
-        playTonePitch(155.56, 0.28, 0.32, 'sawtooth');
-      }
-      renderPolyphonicWeaveUI(document.getElementById('embedded-tool-container'));
-    }
-
-    function nextPolyphonicRound() {
-      const st = polyphonicWeaveState;
-      stopPolyphonicWeaveGame();
-      if (st.round < st.totalRounds) {
+      if (advanceNext && st.phase === 'roundEnd' && st.round < st.totalRounds) {
         st.round++;
-        setupPolyphonicRound();
-        renderPolyphonicWeaveUI(document.getElementById('embedded-tool-container'));
+      } else if (st.phase === 'done') {
+        st.round = 1;
+        st.score = 0;
+        st.tokensEarned = 0;
+      }
+
+      const cfg = semiquaverBarRounds[st.round - 1] || semiquaverBarRounds[0];
+      const beatMs = Math.round(60000 / cfg.bpm);
+      const subMs = beatMs / 4;
+
+      st.running = true;
+      st.phase = 'countin';
+      st.activeBeat = -1;
+      st.activeSub = -1;
+      st.hitCount = 0;
+      st.extraBadTaps = 0;
+      st.countInTaps = 0;
+      st.spamFlagged = false;
+      st.roundPassed = false;
+      st.lastTapTime = 0;
+
+      const startAnchor = performance.now() + 180;
+      const barStartTime = startAnchor + 4 * beatMs;
+
+      // Build exact expected tap schedule across the 4/4 bar
+      const events = [];
+      cfg.beats.forEach((bType, bIdx) => {
+        if (bType === 'semiquavers4') {
+          for (let s = 0; s < 4; s++) {
+            events.push({ beatIdx: bIdx, subIdx: s, time: barStartTime + bIdx * beatMs + s * subMs, hit: false });
+          }
+        } else if (bType === 'crotchet') {
+          events.push({ beatIdx: bIdx, subIdx: 0, time: barStartTime + bIdx * beatMs, hit: false });
+        }
+      });
+      st.expectedEvents = events;
+      st.feedback = `Count-In at ${cfg.bpm} BPM: 1 ... (Wait for Beat 1!)`;
+      renderSemiquaverTapUI();
+
+      // 4-Beat Count-In
+      for (let c = 0; c < 4; c++) {
+        const delay = Math.max(0, startAnchor + c * beatMs - performance.now());
+        st.timers.push(setTimeout(() => {
+          if (!st.running) return;
+          st.phase = 'countin';
+          playTonePitch(c === 0 ? 987.77 : 783.99, 0.06, 0.28, 'triangle');
+          st.feedback = `Count-In: ${c + 1} ... (Do not tap yet!)`;
+          updateSemiquaverLiveDOM(c + 1);
+        }, delay));
+      }
+
+      // 4/4 Bar Playback (16 sixteenth-note visual steps + 4 steady beat kicks)
+      for (let step = 0; step < 16; step++) {
+        const bIdx = Math.floor(step / 4);
+        const sIdx = step % 4;
+        const delay = Math.max(0, barStartTime + step * subMs - performance.now());
+        st.timers.push(setTimeout(() => {
+          if (!st.running) return;
+          if (step === 0) {
+            st.phase = 'playing';
+            st.feedback = 'GO! Tap SPACEBAR on every note — stay silent on rests!';
+          }
+          st.activeBeat = bIdx;
+          st.activeSub = sIdx;
+          if (sIdx === 0) playDrumSound('kick');
+          updateSemiquaverLiveDOM(0);
+        }, delay));
+      }
+
+      // Evaluate round right after Beat 4 finishes
+      const endDelay = Math.max(0, barStartTime + 4 * beatMs + 220 - performance.now());
+      st.timers.push(setTimeout(() => {
+        if (!st.running) return;
+        st.running = false;
+        st.activeBeat = -1;
+        st.activeSub = -1;
+
+        const totalExpected = st.expectedEvents.length;
+        const accuracy = totalExpected > 0 ? Math.round((st.hitCount / totalExpected) * 100) : 0;
+
+        if (st.spamFlagged || st.extraBadTaps >= 3) {
+          st.roundPassed = false;
+          playTonePitch(135, 0.3, 0.32, 'sawtooth');
+          st.feedback = `🚫 Spam / Extra Taps Detected (${st.extraBadTaps} off-beat taps)! Don't mash Spacebar — only tap the written notes.`;
+        } else if (accuracy >= 75) {
+          st.roundPassed = true;
+          st.score++;
+          const reward = st.round === st.totalRounds ? 2 : 1;
+          st.tokensEarned += reward;
+          addTokens(reward);
+          playTonePitch(659.25, 0.16, 0.34, 'triangle');
+          setTimeout(() => playTonePitch(880, 0.24, 0.34, 'triangle'), 120);
+          st.feedback = `✓ Clean Rhythm! ${st.hitCount}/${totalExpected} notes hit (${accuracy}%) — Earned +${reward} Token${reward > 1 ? 's' : ''}!`;
+        } else {
+          st.roundPassed = false;
+          playTonePitch(155.56, 0.26, 0.3, 'sawtooth');
+          st.feedback = `Almost! You hit ${st.hitCount}/${totalExpected} notes (${accuracy}%). Need 75%+ with under 3 extra taps — try again!`;
+        }
+
+        st.phase = (st.roundPassed && st.round >= st.totalRounds) ? 'done' : 'roundEnd';
+        renderSemiquaverTapUI();
+      }, endDelay));
+    }
+
+    function handleSemiquaverTap() {
+      const st = semiquaverTapState;
+      if (!st.running) return;
+      if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+
+      const now = performance.now();
+
+      // Anti-cheat 1: Ignore/penalize tapping during 4-beat count-in
+      if (st.phase === 'countin') {
+        st.countInTaps++;
+        st.extraBadTaps++;
+        if (st.countInTaps >= 3) st.spamFlagged = true;
+        playTonePitch(145, 0.1, 0.24, 'sawtooth');
+        st.feedback = '🚫 Wait for Beat 1 — do not tap during the count-in!';
+        updateSemiquaverLiveDOM(0);
+        return;
+      }
+
+      if (st.phase !== 'playing') return;
+
+      // Anti-cheat 2: Reject hyper-speed macro / button-mashing bursts (< 75ms apart)
+      if (st.lastTapTime > 0 && (now - st.lastTapTime) < 75) {
+        st.extraBadTaps++;
+        st.spamFlagged = true;
+        st.feedback = '🚫 Rapid Spacebar mashing detected! Tap steadily in time with the beat.';
+        updateSemiquaverLiveDOM(0);
+        return;
+      }
+      st.lastTapTime = now;
+
+      const cfg = semiquaverBarRounds[st.round - 1] || semiquaverBarRounds[0];
+      const subMs = (60000 / cfg.bpm) / 4;
+      const toleranceMs = Math.min(165, Math.max(105, Math.round(subMs * 0.62)));
+
+      // Find closest un-hit expected event
+      let bestIdx = -1;
+      let bestDiff = Infinity;
+      for (let i = 0; i < st.expectedEvents.length; i++) {
+        const ev = st.expectedEvents[i];
+        if (ev.hit) continue;
+        const diff = Math.abs(now - ev.time);
+        if (diff <= toleranceMs && diff < bestDiff) {
+          bestDiff = diff;
+          bestIdx = i;
+        }
+      }
+
+      if (bestIdx >= 0) {
+        const ev = st.expectedEvents[bestIdx];
+        ev.hit = true;
+        st.hitCount++;
+        playTonePitch(ev.subIdx === 0 ? 783.99 : 659.25, 0.08, 0.34, 'triangle');
+        const led = document.getElementById(`sq-led-${ev.beatIdx}-${ev.subIdx}`);
+        if (led) led.className = 'w-4 h-4 rounded-full bg-emerald-400 scale-125 shadow-[0_0_10px_rgba(52,211,153,0.9)] transition-all';
       } else {
-        st.completed = true;
-        renderPolyphonicWeaveUI(document.getElementById('embedded-tool-container'));
-        showAppModal(
-          'Polyphonic Texture Showdown Complete!',
-          `You identified ${st.score} / ${st.totalRounds} musical textures accurately and earned +${st.score} Tokens!`,
-          st.score >= 4
-        );
+        // Anti-cheat 3: Penalize extra taps during rests, crotchet holds, or off-beat mashing
+        st.extraBadTaps++;
+        if (st.extraBadTaps >= 3) st.spamFlagged = true;
+        playTonePitch(150, 0.12, 0.26, 'sawtooth');
+        st.feedback = st.extraBadTaps >= 3
+          ? '🚫 Too many extra/off-beat taps! Only tap on written notes.'
+          : `✗ Extra / off-beat tap (${st.extraBadTaps}/2 allowed) — watch the rests & crotchets!`;
+      }
+      updateSemiquaverLiveDOM(0);
+    }
+
+    function updateSemiquaverLiveDOM(countInNum = 0) {
+      const st = semiquaverTapState;
+      const fbEl = document.getElementById('sq-feedback-bar');
+      const ciEl = document.getElementById('sq-countin-pill');
+      const hitsEl = document.getElementById('sq-hits-pill');
+
+      if (fbEl) fbEl.textContent = st.feedback;
+      if (hitsEl) hitsEl.textContent = `Hits: ${st.hitCount}/${st.expectedEvents.length} • Extra: ${st.extraBadTaps}`;
+      if (ciEl) {
+        if (st.phase === 'countin' && countInNum > 0) {
+          ciEl.textContent = `COUNT-IN: ${countInNum}`;
+          ciEl.className = 'px-3 py-1 rounded-xl bg-amber-400 text-slate-950 font-black text-xs animate-pulse';
+        } else if (st.phase === 'playing') {
+          ciEl.textContent = `BEAT ${Math.min(4, st.activeBeat + 1)} / 4`;
+          ciEl.className = 'px-3 py-1 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs';
+        }
+      }
+
+      for (let b = 0; b < 4; b++) {
+        const card = document.getElementById(`sq-beat-card-${b}`);
+        if (!card) continue;
+        if (st.phase === 'playing' && st.activeBeat === b) {
+          card.classList.add('border-amber-400', 'bg-indigo-950/90', 'scale-[1.03]');
+          card.classList.remove('border-slate-700', 'bg-slate-800/70');
+        } else {
+          card.classList.remove('border-amber-400', 'bg-indigo-950/90', 'scale-[1.03]');
+          card.classList.add('border-slate-700', 'bg-slate-800/70');
+        }
+        for (let s = 0; s < 4; s++) {
+          const led = document.getElementById(`sq-led-${b}-${s}`);
+          if (!led) continue;
+          const ev = st.expectedEvents.find(e => e.beatIdx === b && e.subIdx === s);
+          if (ev && ev.hit) continue; // keep green once hit!
+          if (st.phase === 'playing' && st.activeBeat === b && st.activeSub === s) {
+            led.className = 'w-4 h-4 rounded-full bg-amber-400 scale-125 transition-all';
+          } else {
+            led.className = 'w-4 h-4 rounded-full bg-slate-700 transition-all';
+          }
+        }
       }
     }
 
-    function renderPolyphonicWeaveUI(target) {
+    function renderSemiquaverTapUI(target) {
       if (!target) target = document.getElementById('embedded-tool-container');
       if (!target) return;
-      const st = polyphonicWeaveState;
-      const p = st.puzzle;
-
-      const textureOptions = [
-        { id: 'monophonic', title: 'Monophonic', sub: '1 Melody Alone (Solo or Unison)', icon: 'fa-minus', grad: 'from-pink-500/20 to-slate-800 border-pink-400/70 hover:border-pink-300', iconBg: 'bg-pink-500 text-white' },
-        { id: 'homophonic', title: 'Homophonic', sub: '1 Main Melody + Chords', icon: 'fa-layer-group', grad: 'from-indigo-500/20 to-slate-800 border-indigo-400/70 hover:border-indigo-300', iconBg: 'bg-indigo-500 text-white' },
-        { id: 'polyphonic', title: 'Polyphonic', sub: '2+ Independent Melodies Weaving', icon: 'fa-shuffle', grad: 'from-cyan-500/20 to-slate-800 border-cyan-400/70 hover:border-cyan-300', iconBg: 'bg-cyan-400 text-slate-950' }
-      ];
-
-      const b = polyphonicRoundBuilderState;
-      const activeVoiceCount = b.voices.filter(Boolean).length;
-      const builderStatusBadge = activeVoiceCount === 0
-        ? { text: 'Silent (0 Voices)', cls: 'bg-slate-800 text-slate-400 border-slate-700' }
-        : activeVoiceCount === 1
-        ? { text: 'Monophonic (1 Solo Voice)', cls: 'bg-pink-950 text-pink-300 border-pink-500/50' }
-        : { text: `Polyphonic Round (${activeVoiceCount} Overlapping Voices!)`, cls: 'bg-cyan-950 text-cyan-300 border-cyan-400/60' };
-      const voiceMeta = [
-        { name: 'Voice 1: Bright Flute', entry: 'Enters Beat 1', color: 'bg-pink-500', border: 'border-pink-400 bg-pink-50/40', padLeft: 'ml-0 w-[68%]' },
-        { name: 'Voice 2: Warm Clarinet', entry: 'Enters Beat 3 (Canon)', color: 'bg-cyan-400', border: 'border-cyan-400 bg-cyan-50/40', padLeft: 'ml-[16%] w-[68%]' },
-        { name: 'Voice 3: Golden Oboe', entry: 'Enters Beat 5 (3-Part Round)', color: 'bg-amber-400', border: 'border-amber-400 bg-amber-50/40', padLeft: 'ml-[32%] w-[68%]' }
-      ];
+      const st = semiquaverTapState;
+      const cfg = semiquaverBarRounds[st.round - 1] || semiquaverBarRounds[0];
+      const nextCfg = semiquaverBarRounds[st.round] || null;
+      const subNames = ['e', '&', 'a'];
 
       target.innerHTML = `
-        <div class="space-y-6">
-          <!-- PART 1: INTERACTIVE POLYPHONIC ROUND (CANON) BUILDER -->
-          <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <span class="text-[11px] font-black uppercase tracking-widest text-fuchsia-600">Interactive Sandbox</span>
-                <h3 class="text-2xl font-black text-slate-900">Polyphonic Round (Canon) Builder</h3>
-                <p class="text-xs text-slate-500 mt-0.5">Toggle 1, 2, or 3 staggered voices ON and click <strong>Play Round</strong> to hear a solo Monophonic melody transform into a rich Polyphonic weave!</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 shrink-0">
-                <button type="button" onclick="selectPolyphonicBuilderTune('frere')" class="px-3.5 py-2 rounded-xl text-xs font-black border transition-all ${b.tuneId === 'frere' ? 'bg-fuchsia-600 text-white border-fuchsia-600 shadow-sm' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'}">Frère Jacques</button>
-                <button type="button" onclick="selectPolyphonicBuilderTune('row')" class="px-3.5 py-2 rounded-xl text-xs font-black border transition-all ${b.tuneId === 'row' ? 'bg-fuchsia-600 text-white border-fuchsia-600 shadow-sm' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'}">Row Your Boat</button>
-                <button type="button" onclick="playPolyphonicRoundBuilder()" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-black rounded-xl text-xs shadow-md transition-all">
-                  <i class="fa-solid fa-play mr-1.5"></i> ${b.playing ? 'Playing Round...' : 'Play Round'}
-                </button>
-              </div>
+        <div class="bg-slate-900 p-6 sm:p-8 rounded-3xl text-white space-y-5 border border-slate-800 shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <span class="text-[11px] font-black uppercase tracking-widest text-amber-400">6-Round 4/4 Tapping Challenge • Anti-Spam Protected</span>
+              <h3 class="text-xl font-black mt-0.5">Tap the Semiquavers in 4/4 Time!</h3>
+              <p class="text-xs text-slate-300 mt-1">Tap <strong>SPACEBAR</strong> (or the tap pad) <strong>4 times evenly</strong> on each semiquaver group, <strong>once</strong> on crotchets, and stay <strong>silent</strong> on rests!</p>
             </div>
-
-            <!-- Staggered Entry Timeline Visualizer -->
-            <div class="bg-slate-950 rounded-2xl p-5 space-y-3 border border-slate-800">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full text-xs font-black border ${builderStatusBadge.cls}">${builderStatusBadge.text}</span>
-                <span class="text-[11px] font-bold text-slate-400">Staggered Canon Entries</span>
-              </div>
-              <div class="space-y-2.5 pt-1">
-                ${voiceMeta.map((vm, idx) => `
-                  <div class="h-6 rounded-xl bg-slate-900 border border-slate-800 p-1 overflow-hidden">
-                    <div class="h-full rounded-lg transition-all duration-300 flex items-center px-2.5 text-[10px] font-black text-slate-950 ${b.voices[idx] ? `${vm.color} ${vm.padLeft} shadow-sm` : 'bg-slate-800 text-slate-500 w-1/5'}">
-                      ${b.voices[idx] ? `${vm.name} (${vm.entry})` : 'OFF'}
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-              <div class="grid grid-cols-12 gap-1 pt-1">
-                ${Array.from({ length: 12 }, (_, s) => `<div id="poly-step-col-${s}" class="h-2 rounded-full ${b.activeStep === s ? 'bg-amber-400' : 'bg-slate-800'} transition-all"></div>`).join('')}
-              </div>
-            </div>
-
-            <!-- 3 Voice Toggle Switches -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              ${voiceMeta.map((vm, idx) => {
-                const isOn = b.voices[idx];
-                return `
-                  <button type="button" onclick="togglePolyphonicBuilderVoice(${idx})" class="p-4 rounded-2xl border-2 text-left flex items-center justify-between gap-3 transition-all ${isOn ? vm.border + ' shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}">
-                    <div>
-                      <div class="font-black text-xs sm:text-sm text-slate-800">${vm.name}</div>
-                      <div class="text-[11px] text-slate-500 mt-0.5">${vm.entry}</div>
-                    </div>
-                    <div class="w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${isOn ? 'bg-fuchsia-600' : 'bg-slate-300'}">
-                      <div class="w-5 h-5 rounded-full bg-white shadow transform transition-transform ${isOn ? 'translate-x-5' : 'translate-x-0'}"></div>
-                    </div>
-                  </button>
-                `;
-              }).join('')}
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <span class="px-3 py-1 rounded-xl bg-indigo-950 border border-indigo-700 text-xs font-black text-indigo-200">Round ${st.round} / ${st.totalRounds}</span>
+              <span class="px-3 py-1 rounded-xl bg-amber-500/20 border border-amber-400/50 text-xs font-black text-amber-300">${cfg.bpm} BPM (${cfg.label})</span>
+              <span class="px-3 py-1 rounded-xl bg-emerald-950 border border-emerald-700 text-xs font-black text-emerald-300">+${st.tokensEarned} Tokens</span>
             </div>
           </div>
 
-          <!-- PART 2: 8-ROUND POLYPHONIC TEXTURE SHOWDOWN -->
-          <div class="bg-slate-900 p-6 sm:p-8 rounded-3xl text-white space-y-6 border-2 border-fuchsia-500/35 shadow-xl">
-            <!-- Header -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
-              <div>
-                <span class="text-[11px] font-black uppercase tracking-widest text-cyan-400">8-Round Listening Challenge • 1 Token Per Correct Answer</span>
-                <h3 class="text-xl sm:text-2xl font-black mt-0.5 bg-gradient-to-r from-fuchsia-300 via-amber-300 to-cyan-300 bg-clip-text text-transparent">Polyphonic Texture Showdown!</h3>
-                <p class="text-xs text-slate-300 mt-1">Listen to the Full Mix (and solo individual parts if available), then decide whether the texture is <strong>Monophonic</strong>, <strong>Homophonic</strong>, or <strong>Polyphonic</strong>!</p>
+          ${st.phase === 'done' ? `
+            <div class="p-6 rounded-2xl bg-emerald-950/60 border-2 border-emerald-400 text-center space-y-3">
+              <div class="w-14 h-14 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center text-2xl mx-auto shadow-lg">
+                <i class="fa-solid fa-drum"></i>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="px-3 py-1.5 rounded-xl bg-fuchsia-950 border border-fuchsia-700 text-xs font-black text-fuchsia-200">Round ${st.round} / ${st.totalRounds}</span>
-                <span class="px-3 py-1.5 rounded-xl bg-emerald-950 border border-emerald-700 text-xs font-black text-emerald-300">Score: ${st.score} (+${st.score} Tokens)</span>
-              </div>
+              <h4 class="text-2xl font-black text-emerald-300">Semiquaver Master!</h4>
+              <p class="text-xs sm:text-sm text-slate-200">You conquered all <strong>${st.totalRounds}</strong> 4/4 semiquaver bars and earned <strong>+${st.tokensEarned} Tokens</strong>!</p>
+              <button type="button" onclick="this.blur(); startSemiquaverTapRound(false)" onkeydown="if(event.key==='Enter'){event.preventDefault();}" class="px-6 py-3 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black rounded-2xl text-xs shadow">
+                Play Again
+              </button>
             </div>
-
-            ${st.completed ? `
-              <div class="p-6 rounded-3xl bg-gradient-to-br from-fuchsia-950/70 to-emerald-950/70 border-2 border-emerald-400 text-center space-y-3">
-                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-fuchsia-400 to-cyan-300 text-slate-950 flex items-center justify-center text-3xl mx-auto shadow-lg">
-                  <i class="fa-solid fa-trophy"></i>
+          ` : `
+            <!-- 4/4 Time Signature + 4 Beat Cards -->
+            <div class="bg-slate-950 rounded-2xl p-4 sm:p-5 border border-slate-800 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 font-black text-xs">4/4 TIME</span>
+                  <span id="sq-countin-pill" class="px-3 py-1 rounded-xl bg-slate-800 text-slate-300 font-black text-xs">READY</span>
                 </div>
-                <h4 class="text-2xl font-black text-emerald-300">All 3 Musical Textures Mastered!</h4>
-                <p class="text-xs sm:text-sm text-slate-200">You scored <strong>${st.score} / ${st.totalRounds}</strong> and earned <strong>+${st.score} Tokens</strong>!</p>
-                <button type="button" onclick="mountEmbeddedPolyphonicWeaveGame(document.getElementById('embedded-tool-container'))" class="px-6 py-3 bg-gradient-to-r from-fuchsia-400 to-cyan-400 hover:brightness-110 text-slate-950 font-black rounded-2xl text-xs shadow-lg">
-                  <i class="fa-solid fa-rotate-right mr-1.5"></i> Play Another 8 Rounds
-                </button>
-              </div>
-            ` : `
-              <!-- Audio Player Bar -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-fuchsia-950/90 via-purple-950/80 to-slate-900 border border-fuchsia-500/40 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div>
-                  <div class="text-[10px] font-black uppercase tracking-widest text-fuchsia-300">Mystery Excerpt #${st.round}</div>
-                  <div class="text-base font-black text-white mt-0.5">${st.answered ? `${p.title} — ${p.subLabel}` : 'Listen closely to how the parts interact!'}</div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  <button type="button" onclick="playPolyphonicRoundAudio('mix')" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black text-xs shadow-lg">
-                    <i class="fa-solid fa-play mr-1.5"></i> ${st.playingMode === 'mix' ? 'Playing Full Mix...' : 'Play Full Mix'}
-                  </button>
-                  <button type="button" onclick="playPolyphonicRoundAudio('trackA')" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-black text-xs">
-                    <i class="fa-solid fa-headphones mr-1 text-amber-300"></i> ${st.playingMode === 'trackA' ? 'Playing...' : 'Solo Part 1'}
-                  </button>
-                  ${(p.trackB || p.chords) ? `
-                    <button type="button" onclick="playPolyphonicRoundAudio('trackB')" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-black text-xs">
-                      <i class="fa-solid fa-headphones mr-1 text-cyan-300"></i> ${st.playingMode === 'trackB' ? 'Playing...' : 'Solo Part 2'}
-                    </button>
-                  ` : ''}
-                </div>
+                <span id="sq-hits-pill" class="text-xs font-bold text-slate-400">Hits: ${st.hitCount}/${st.expectedEvents.length || 0} • Extra: ${st.extraBadTaps}</span>
               </div>
 
-              <!-- Visual Melodic Weave Reveal (Shown after answering) -->
-              ${st.answered ? `
-                <div class="space-y-2">
-                  <div class="text-[10px] font-black uppercase tracking-widest text-cyan-300 text-center">Visual Texture Map Revealed</div>
-                  ${buildPolyphonicRevealSVG(p)}
-                </div>
-              ` : ''}
-
-              <!-- 3 Texture Choice Buttons -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                ${textureOptions.map(opt => {
-                  let cls = `bg-gradient-to-b ${opt.grad} cursor-pointer active:scale-95`;
-                  if (st.answered) {
-                    if (opt.id === p.texture) cls = 'border-emerald-400 bg-emerald-950/70 scale-[1.02] shadow-lg';
-                    else if (opt.id === st.selectedTexture) cls = 'border-rose-500 bg-rose-950/70';
-                    else cls = 'border-slate-800 bg-slate-800/40 opacity-40';
-                  }
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                ${cfg.beats.map((bType, bIdx) => {
+                  const beatLabel = bType === 'semiquavers4' ? `${bIdx + 1} e & a` : bType === 'crotchet' ? `Beat ${bIdx + 1}` : `Beat ${bIdx + 1} (Rest)`;
+                  const subCount = bType === 'semiquavers4' ? 4 : bType === 'crotchet' ? 1 : 0;
                   return `
-                    <button type="button" onclick="guessPolyphonicTexture('${opt.id}')" ${st.answered ? 'disabled' : ''} class="p-5 rounded-3xl border-2 text-center transition-all flex flex-col items-center justify-center gap-2 ${cls}">
-                      <div class="w-11 h-11 rounded-2xl ${opt.iconBg} flex items-center justify-center text-lg shadow">
-                        <i class="fa-solid ${opt.icon}"></i>
+                    <div id="sq-beat-card-${bIdx}" class="p-3.5 rounded-2xl border-2 border-slate-700 bg-slate-800/70 text-center space-y-2 transition-all">
+                      <div class="text-[11px] font-black uppercase tracking-wider ${bType === 'semiquavers4' ? 'text-amber-300' : bType === 'rest' ? 'text-rose-300' : 'text-sky-300'}">${beatLabel}</div>
+                      <div class="h-16 flex items-center justify-center text-white">
+                        ${renderEngravedNoteDarkSVG(bType, bType === 'semiquavers4' ? 'w-24 h-16' : 'w-11 h-16')}
                       </div>
-                      <div class="text-base font-black text-white">${opt.title}</div>
-                      <div class="text-[11px] text-slate-300 font-semibold">${opt.sub}</div>
-                    </button>
+                      <div class="flex items-center justify-center gap-2 h-5">
+                        ${subCount > 0
+                          ? Array.from({ length: subCount }, (_, s) => `<span id="sq-led-${bIdx}-${s}" class="w-4 h-4 rounded-full bg-slate-700 transition-all" title="${s === 0 ? bIdx + 1 : subNames[s - 1]}"></span>`).join('')
+                          : '<span class="text-[10px] font-black uppercase text-rose-400">Shh! Do Not Tap</span>'}
+                      </div>
+                    </div>
                   `;
                 }).join('')}
               </div>
+            </div>
 
-              <!-- Feedback Banner -->
-              ${st.answered ? `
-                <div class="p-4 rounded-2xl border ${st.lastCorrect ? 'bg-emerald-950/70 border-emerald-500 text-emerald-200' : 'bg-rose-950/70 border-rose-500 text-rose-200'} flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <div class="text-xs leading-relaxed font-bold">
-                    ${st.lastCorrect
-                      ? `✓ Spot on (+1 Token)! ${p.explanation}`
-                      : `✗ Not quite — that was <strong>${p.texture.charAt(0).toUpperCase() + p.texture.slice(1)}</strong>! ${p.explanation}`}
-                  </div>
-                  <button type="button" onclick="nextPolyphonicRound()" class="px-5 py-2.5 bg-white text-slate-950 hover:bg-slate-100 font-black rounded-xl text-xs shrink-0 shadow">
-                    ${st.round < st.totalRounds ? 'Next Excerpt →' : 'Finish'}
+            <!-- Live Feedback Bar -->
+            <div id="sq-feedback-bar" class="text-center text-xs sm:text-sm font-black py-2.5 px-4 rounded-xl border ${
+              st.phase === 'roundEnd' && st.roundPassed
+                ? 'bg-emerald-950/70 border-emerald-500 text-emerald-300'
+                : st.phase === 'roundEnd' && !st.roundPassed
+                ? 'bg-rose-950/70 border-rose-500 text-rose-300'
+                : 'bg-indigo-950/70 border-indigo-700 text-amber-300'
+            }">
+              ${st.feedback}
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              ${!st.running ? `
+                <button type="button" onclick="this.blur(); playSemiquaverBarExample()" onkeydown="if(event.key==='Enter'){event.preventDefault();}" class="px-5 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-black rounded-2xl text-xs shadow">
+                  <i class="fa-solid fa-volume-high mr-1.5"></i> Hear Bar Example
+                </button>
+                ${st.phase === 'roundEnd' && st.roundPassed && nextCfg ? `
+                  <button type="button" onclick="this.blur(); startSemiquaverTapRound(true)" onkeydown="if(event.key==='Enter'){event.preventDefault();}" class="px-7 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-2xl text-xs shadow-lg">
+                    Next Round: ${nextCfg.bpm} BPM (${nextCfg.label}) &rarr;
                   </button>
-                </div>
-              ` : ''}
-            `}
-          </div>
+                ` : `
+                  <button type="button" onclick="this.blur(); startSemiquaverTapRound(false)" onkeydown="if(event.key==='Enter'){event.preventDefault();}" class="px-7 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-2xl text-xs shadow-lg">
+                    <i class="fa-solid fa-play mr-1.5"></i> ${st.phase === 'roundEnd' ? `Retry Round ${st.round}` : `Start Round ${st.round} (4-Beat Count-In)`}
+                  </button>
+                `}
+              ` : `
+                <button type="button" onmousedown="event.preventDefault(); handleSemiquaverTap()" ontouchstart="event.preventDefault(); handleSemiquaverTap()" onkeydown="if(event.key==='Enter'){event.preventDefault();}" class="w-full sm:w-auto px-10 py-4 bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black rounded-2xl text-sm shadow-lg transition-all">
+                  <i class="fa-solid fa-hand-pointer mr-2"></i> TAP ON WRITTEN NOTES (SPACEBAR)
+                </button>
+              `}
+            </div>
+          `}
         </div>
       `;
     }

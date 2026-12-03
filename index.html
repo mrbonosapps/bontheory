@@ -5340,11 +5340,171 @@
                 summary: 'Learn how to navigate double bar lines, inward-facing dots, and section repeats.',
                 toolType: 'repeatSignGame',
                 contentHtml: `
-                  <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 mb-5 space-y-3">
+                  <div class="p-5 rounded-3xl bg-sky-50 border-2 border-sky-200 mb-5 space-y-4">
                     <h3 class="font-black text-lg text-sky-900 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass"></i> Anatomy of a Repeat Sign</h3>
-                    <p class="text-sm text-slate-700">A repeat sign looks like a double bar line (one thin line and one thick line) combined with <strong>two dots</strong> placed in spaces 2 and 3 of the staff:</p>
-                    <div class="p-3 bg-white rounded-xl border border-sky-200 text-center font-bold text-sky-900 shadow-sm">
+                    <p class="text-sm text-slate-700">A repeat sign looks like a double bar line (one thin line and one thick line) combined with <strong>two dots</strong> placed in <strong>spaces 2 and 3</strong> of the staff:</p>
+
+                    <!-- Start & End Repeat Sign Close-Up SVGs -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div class="bg-white rounded-2xl p-4 border border-sky-200 shadow-sm text-center space-y-2">
+                        <div class="text-xs font-black uppercase tracking-wider text-indigo-700">Start Repeat Sign (||:)</div>
+                        <svg viewBox="0 0 200 92" class="w-full max-w-[210px] mx-auto h-auto" aria-label="Start Repeat Sign on 5-line staff">
+                          <line x1="12" y1="18" x2="188" y2="18" stroke="#64748b" stroke-width="1.4"/>
+                          <line x1="12" y1="30" x2="188" y2="30" stroke="#64748b" stroke-width="1.4"/>
+                          <line x1="12" y1="42" x2="188" y2="42" stroke="#64748b" stroke-width="1.4"/>
+                          <line x1="12" y1="54" x2="188" y2="54" stroke="#64748b" stroke-width="1.4"/>
+                          <line x1="12" y1="66" x2="188" y2="66" stroke="#64748b" stroke-width="1.4"/>
+                          <!-- Thick + Thin Barline -->
+                          <line x1="78" y1="18" x2="78" y2="66" stroke="#4f46e5" stroke-width="6"/>
+                          <line x1="87" y1="18" x2="87" y2="66" stroke="#4f46e5" stroke-width="2"/>
+                          <!-- Two Dots in Spaces 2 & 3 facing RIGHT -->
+                          <circle cx="98" cy="36" r="3.8" fill="#4f46e5"/>
+                          <circle cx="98" cy="48" r="3.8" fill="#4f46e5"/>
+                          <!-- Inward Arrow -->
+                          <path d="M 114 42 H 158 M 151 36 L 159 42 L 151 48" fill="none" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                          <text x="100" y="84" fill="#4338ca" font-size="9.5" font-weight="900" text-anchor="middle">DOTS FACE RIGHT (INTO SECTION)</text>
+                        </svg>
+                        <p class="text-[11px] text-slate-600">Marks the exact bar where the repeated section <strong>begins</strong>.</p>
+                      </div>
+
+                      <div class="bg-white rounded-2xl p-4 border border-sky-200 shadow-sm text-center space-y-2">
+                        <div class="text-xs font-black uppercase tracking-wider text-rose-700">End Repeat Sign (:||)</div>
+                        <svg viewBox="0 0 200 92" class="w-full max-w-[210px] mx-auto h-auto" aria-label="End Repeat Sign on 5-line staff">
+                          <line x1="12" y1="18" x2="188" y2="18" stroke="#64748b" stroke-width="1.4"/>
+                          <line x1="12" y1="30" x2="188" y2="30" stroke="#64748b" stroke-width="1.4"/>
+                          <line x1="12" y1="42" x2="188" y2="42" stroke="#64748b" stroke-width="1.4"/>
+                          <line x1="12" y1="54" x2="188" y2="54" stroke="#64748b" stroke-width="1.4"/>
+                          <line x1="12" y1="66" x2="188" y2="66" stroke="#64748b" stroke-width="1.4"/>
+                          <!-- Inward Arrow pointing LEFT -->
+                          <path d="M 86 42 H 42 M 49 36 L 41 42 L 49 48" fill="none" stroke="#e11d48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                          <!-- Two Dots in Spaces 2 & 3 facing LEFT -->
+                          <circle cx="102" cy="36" r="3.8" fill="#e11d48"/>
+                          <circle cx="102" cy="48" r="3.8" fill="#e11d48"/>
+                          <!-- Thin + Thick Barline -->
+                          <line x1="113" y1="18" x2="113" y2="66" stroke="#e11d48" stroke-width="2"/>
+                          <line x1="122" y1="18" x2="122" y2="66" stroke="#e11d48" stroke-width="6"/>
+                          <text x="100" y="84" fill="#be123c" font-size="9.5" font-weight="900" text-anchor="middle">DOTS FACE LEFT (GO BACK!)</text>
+                        </svg>
+                        <p class="text-[11px] text-slate-600">Tells you to <strong>jump back</strong> to the Start Repeat (or Bar 1).</p>
+                      </div>
+                    </div>
+
+                    <div class="p-3 bg-white rounded-xl border border-sky-200 text-center font-bold text-sky-900 shadow-sm text-xs sm:text-sm">
                       The dots always face INWARD toward the music that needs to be repeated!
+                    </div>
+                  </div>
+
+                  <!-- Visual Musical Examples -->
+                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Example 1: Repeat from the Very Beginning -->
+                    <div class="p-5 rounded-3xl bg-indigo-50 border-2 border-indigo-200 space-y-3 shadow-sm flex flex-col justify-between">
+                      <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="px-2.5 py-1 rounded-full bg-indigo-600 text-white text-[10px] font-black uppercase">Example 1: Repeat From Start</span>
+                          <button type="button" onclick="playRepeatSignDemo('fromStart')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[10px] shadow-sm">
+                            <i class="fa-solid fa-volume-high mr-1"></i> Hear Order
+                          </button>
+                        </div>
+                        <p class="text-xs text-slate-700">If there is only an <strong>End Repeat Sign (:||)</strong> and no Start Repeat Sign, jump all the way back to <strong>Bar 1</strong>!</p>
+                        <div class="bg-white rounded-2xl p-3 border border-indigo-200 shadow-inner">
+                          <svg viewBox="0 0 380 112" class="w-full h-auto" aria-label="Example 1 repeat from beginning">
+                            <!-- 5 Staff Lines -->
+                            <line x1="12" y1="30" x2="366" y2="30" stroke="#475569" stroke-width="1.2"/>
+                            <line x1="12" y1="40" x2="366" y2="40" stroke="#475569" stroke-width="1.2"/>
+                            <line x1="12" y1="50" x2="366" y2="50" stroke="#475569" stroke-width="1.2"/>
+                            <line x1="12" y1="60" x2="366" y2="60" stroke="#475569" stroke-width="1.2"/>
+                            <line x1="12" y1="70" x2="366" y2="70" stroke="#475569" stroke-width="1.2"/>
+                            <line x1="12" y1="30" x2="12" y2="70" stroke="#0f172a" stroke-width="2"/>
+                            <text x="16" y="74" font-size="50" font-family="serif" fill="#0f172a">&#119070;</text>
+                            <!-- Bar 1 -->
+                            <ellipse cx="66" cy="60" rx="5" ry="3.5" transform="rotate(-18 66 60)" fill="#0f172a"/><line x1="70.5" y1="60" x2="70.5" y2="36" stroke="#0f172a" stroke-width="1.5"/>
+                            <ellipse cx="96" cy="55" rx="5" ry="3.5" transform="rotate(-18 96 55)" fill="#0f172a"/><line x1="100.5" y1="55" x2="100.5" y2="31" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="124" y1="30" x2="124" y2="70" stroke="#334155" stroke-width="1.3"/>
+                            <!-- Bar 2 -->
+                            <ellipse cx="148" cy="50" rx="5" ry="3.5" transform="rotate(-18 148 50)" fill="#0f172a"/><line x1="152.5" y1="50" x2="152.5" y2="26" stroke="#0f172a" stroke-width="1.5"/>
+                            <ellipse cx="178" cy="45" rx="5" ry="3.5" transform="rotate(-18 178 45)" fill="#0f172a"/><line x1="182.5" y1="45" x2="182.5" y2="21" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="204" y1="30" x2="204" y2="70" stroke="#334155" stroke-width="1.3"/>
+                            <!-- Bar 3 -->
+                            <ellipse cx="228" cy="40" rx="5" ry="3.5" transform="rotate(-18 228 40)" fill="#0f172a"/><line x1="223.5" y1="40" x2="223.5" y2="64" stroke="#0f172a" stroke-width="1.5"/>
+                            <ellipse cx="258" cy="45" rx="5" ry="3.5" transform="rotate(-18 258 45)" fill="#0f172a"/><line x1="253.5" y1="45" x2="253.5" y2="69" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="284" y1="30" x2="284" y2="70" stroke="#334155" stroke-width="1.3"/>
+                            <!-- Bar 4 + End Repeat Sign -->
+                            <ellipse cx="316" cy="50" rx="5.5" ry="3.8" transform="rotate(-18 316 50)" fill="#fff" stroke="#0f172a" stroke-width="2"/><line x1="321" y1="50" x2="321" y2="26" stroke="#0f172a" stroke-width="1.5"/>
+                            <circle cx="350" cy="45" r="2.8" fill="#e11d48"/><circle cx="350" cy="55" r="2.8" fill="#e11d48"/>
+                            <line x1="358" y1="30" x2="358" y2="70" stroke="#e11d48" stroke-width="1.8"/>
+                            <line x1="365" y1="30" x2="365" y2="70" stroke="#e11d48" stroke-width="4.8"/>
+                            <!-- Jump Back Arc -->
+                            <path d="M 358 24 Q 204 4 54 24" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4 3"/>
+                            <polygon points="50,25 58,20 57,28" fill="#e11d48"/>
+                            <!-- Bar Labels -->
+                            <text x="84" y="92" fill="#334155" font-size="10" font-weight="900" text-anchor="middle">Bar 1</text>
+                            <text x="164" y="92" fill="#334155" font-size="10" font-weight="900" text-anchor="middle">Bar 2</text>
+                            <text x="244" y="92" fill="#334155" font-size="10" font-weight="900" text-anchor="middle">Bar 3</text>
+                            <text x="322" y="92" fill="#334155" font-size="10" font-weight="900" text-anchor="middle">Bar 4</text>
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="px-3 py-2 rounded-xl bg-white border border-indigo-200 text-center text-xs font-black text-indigo-800">
+                        Played Order: 1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 1 &rarr; 2 &rarr; 3 &rarr; 4
+                      </div>
+                    </div>
+
+                    <!-- Example 2: Repeat a Middle Section -->
+                    <div class="p-5 rounded-3xl bg-violet-50 border-2 border-violet-200 space-y-3 shadow-sm flex flex-col justify-between">
+                      <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="px-2.5 py-1 rounded-full bg-violet-600 text-white text-[10px] font-black uppercase">Example 2: Section Repeat</span>
+                          <button type="button" onclick="playRepeatSignDemo('section')" class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-black text-[10px] shadow-sm">
+                            <i class="fa-solid fa-volume-high mr-1"></i> Hear Order
+                          </button>
+                        </div>
+                        <p class="text-xs text-slate-700">When a <strong>Start Repeat (||:)</strong> and <strong>End Repeat (:||)</strong> enclose Bars 2–3, repeat <strong>only those bars</strong>, then continue to Bar 4!</p>
+                        <div class="bg-white rounded-2xl p-3 border border-violet-200 shadow-inner">
+                          <svg viewBox="0 0 380 112" class="w-full h-auto" aria-label="Example 2 middle section repeat">
+                            <!-- Highlighted repeated section backdrop -->
+                            <rect x="118" y="26" width="170" height="48" rx="6" fill="#ede9fe"/>
+                            <!-- 5 Staff Lines -->
+                            <line x1="12" y1="30" x2="366" y2="30" stroke="#475569" stroke-width="1.2"/>
+                            <line x1="12" y1="40" x2="366" y2="40" stroke="#475569" stroke-width="1.2"/>
+                            <line x1="12" y1="50" x2="366" y2="50" stroke="#475569" stroke-width="1.2"/>
+                            <line x1="12" y1="60" x2="366" y2="60" stroke="#475569" stroke-width="1.2"/>
+                            <line x1="12" y1="70" x2="366" y2="70" stroke="#475569" stroke-width="1.2"/>
+                            <line x1="12" y1="30" x2="12" y2="70" stroke="#0f172a" stroke-width="2"/>
+                            <text x="16" y="74" font-size="50" font-family="serif" fill="#0f172a">&#119070;</text>
+                            <!-- Bar 1 -->
+                            <ellipse cx="78" cy="60" rx="5.5" ry="3.8" transform="rotate(-18 78 60)" fill="#fff" stroke="#0f172a" stroke-width="2"/><line x1="83" y1="60" x2="83" y2="36" stroke="#0f172a" stroke-width="1.5"/>
+                            <!-- Start Repeat Sign before Bar 2 -->
+                            <line x1="120" y1="30" x2="120" y2="70" stroke="#4f46e5" stroke-width="4.8"/>
+                            <line x1="127" y1="30" x2="127" y2="70" stroke="#4f46e5" stroke-width="1.8"/>
+                            <circle cx="135" cy="45" r="2.8" fill="#4f46e5"/><circle cx="135" cy="55" r="2.8" fill="#4f46e5"/>
+                            <!-- Bar 2 -->
+                            <ellipse cx="156" cy="50" rx="5" ry="3.5" transform="rotate(-18 156 50)" fill="#0f172a"/><line x1="160.5" y1="50" x2="160.5" y2="26" stroke="#0f172a" stroke-width="1.5"/>
+                            <ellipse cx="182" cy="45" rx="5" ry="3.5" transform="rotate(-18 182 45)" fill="#0f172a"/><line x1="186.5" y1="45" x2="186.5" y2="21" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="204" y1="30" x2="204" y2="70" stroke="#334155" stroke-width="1.3"/>
+                            <!-- Bar 3 + End Repeat Sign -->
+                            <ellipse cx="228" cy="40" rx="5" ry="3.5" transform="rotate(-18 228 40)" fill="#0f172a"/><line x1="223.5" y1="40" x2="223.5" y2="64" stroke="#0f172a" stroke-width="1.5"/>
+                            <ellipse cx="254" cy="45" rx="5" ry="3.5" transform="rotate(-18 254 45)" fill="#0f172a"/><line x1="249.5" y1="45" x2="249.5" y2="69" stroke="#0f172a" stroke-width="1.5"/>
+                            <circle cx="272" cy="45" r="2.8" fill="#e11d48"/><circle cx="272" cy="55" r="2.8" fill="#e11d48"/>
+                            <line x1="280" y1="30" x2="280" y2="70" stroke="#e11d48" stroke-width="1.8"/>
+                            <line x1="287" y1="30" x2="287" y2="70" stroke="#e11d48" stroke-width="4.8"/>
+                            <!-- Bar 4 + Final Double Barline -->
+                            <ellipse cx="324" cy="60" rx="5.5" ry="3.8" transform="rotate(-18 324 60)" fill="#fff" stroke="#0f172a" stroke-width="2"/><line x1="329" y1="60" x2="329" y2="36" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="359" y1="30" x2="359" y2="70" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="365" y1="30" x2="365" y2="70" stroke="#0f172a" stroke-width="4.2"/>
+                            <!-- Jump Back Arc from Bar 3 to Bar 2 -->
+                            <path d="M 282 24 Q 204 4 128 24" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4 3"/>
+                            <polygon points="124,25 132,20 131,28" fill="#e11d48"/>
+                            <!-- Bar Labels -->
+                            <text x="80" y="92" fill="#334155" font-size="10" font-weight="900" text-anchor="middle">Bar 1</text>
+                            <text x="166" y="92" fill="#4f46e5" font-size="10" font-weight="900" text-anchor="middle">Bar 2</text>
+                            <text x="242" y="92" fill="#4f46e5" font-size="10" font-weight="900" text-anchor="middle">Bar 3</text>
+                            <text x="326" y="92" fill="#334155" font-size="10" font-weight="900" text-anchor="middle">Bar 4</text>
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="px-3 py-2 rounded-xl bg-white border border-violet-200 text-center text-xs font-black text-violet-800">
+                        Played Order: 1 &rarr; 2 &rarr; 3 &rarr; 2 &rarr; 3 &rarr; 4
+                      </div>
                     </div>
                   </div>
                 `
@@ -8654,12 +8814,259 @@
         { prompt: 'Which form is like a hamburger sandwich (A – B – A)?', options: ['Ternary Form', 'Binary Form', 'Unison Form'], correct: 0 }
       ]);
     }
-    function mountEmbeddedRepeatSignGame(target) {
-      mountSimpleConceptQuiz(target, 'Repeat Signs Navigator', 'Structure Level 1 • +1 Token Each', [
-        { prompt: 'Which direction do the two dots on a repeat sign face?', options: ['Inward toward the music to repeat', 'Always to the right', 'Upwards'], correct: 0 },
-        { prompt: 'If Bars 1–4 end with a repeat sign, what order are the bars played?', options: ['1, 2, 3, 4, 1, 2, 3, 4', '1, 2, 3, 4', '4, 3, 2, 1'], correct: 0 }
-      ]);
+
+    function playRepeatSignDemo(kind) {
+      const barFreqs = {
+        1: [261.63, 293.66],
+        2: [329.63, 349.23],
+        3: [392.00, 349.23],
+        4: [329.63, 261.63]
+      };
+      const order = kind === 'section' ? [1, 2, 3, 2, 3, 4] : [1, 2, 3, 4, 1, 2, 3, 4];
+      order.forEach((barNum, bIdx) => {
+        const pair = barFreqs[barNum] || barFreqs[1];
+        pair.forEach((f, nIdx) => {
+          setTimeout(() => playTonePitch(f, 0.22, 0.3, 'triangle'), bIdx * 480 + nIdx * 230);
+        });
+      });
     }
+
+    const repeatSignNavPuzzles = [
+      {
+        title: 'End Repeat Sign (:||) at the end of Bar 4 (no Start Repeat Sign)',
+        totalBars: 4,
+        startRepeatBar: null,
+        endRepeatBar: 4,
+        correct: '1, 2, 3, 4, 1, 2, 3, 4',
+        wrong: ['1, 2, 3, 4', '1, 2, 3, 4, 4', '4, 3, 2, 1, 4, 3, 2, 1']
+      },
+      {
+        title: 'Start Repeat (||:) at Bar 2 and End Repeat (:||) at Bar 3',
+        totalBars: 4,
+        startRepeatBar: 2,
+        endRepeatBar: 3,
+        correct: '1, 2, 3, 2, 3, 4',
+        wrong: ['1, 2, 3, 4, 1, 2, 3, 4', '1, 2, 2, 3, 4', '1, 2, 3, 1, 2, 3, 4']
+      },
+      {
+        title: 'End Repeat Sign (:||) at the end of Bar 2 (continue to Bar 3 & 4 after repeating)',
+        totalBars: 4,
+        startRepeatBar: null,
+        endRepeatBar: 2,
+        correct: '1, 2, 1, 2, 3, 4',
+        wrong: ['1, 2, 3, 4, 1, 2', '1, 2, 3, 4, 1, 2, 3, 4', '1, 2, 2, 3, 4']
+      },
+      {
+        title: 'Start Repeat (||:) at Bar 3 and End Repeat (:||) at Bar 4',
+        totalBars: 4,
+        startRepeatBar: 3,
+        endRepeatBar: 4,
+        correct: '1, 2, 3, 4, 3, 4',
+        wrong: ['1, 2, 3, 4, 1, 2, 3, 4', '1, 2, 3, 3, 4', '1, 2, 3, 4, 2, 3, 4']
+      },
+      {
+        title: 'Start Repeat (||:) at Bar 2 and End Repeat (:||) at Bar 2 (single repeated bar)',
+        totalBars: 4,
+        startRepeatBar: 2,
+        endRepeatBar: 2,
+        correct: '1, 2, 2, 3, 4',
+        wrong: ['1, 2, 1, 2, 3, 4', '1, 2, 3, 4, 2', '1, 2, 3, 2, 3, 4']
+      }
+    ];
+
+    function createRepeatSignScoreSVG(puzzle) {
+      if (!puzzle) return '';
+      const totalBars = puzzle.totalBars || 4;
+      const staffTop = 44;
+      const lineGap = 10; // 44, 54, 64, 74, 84
+      const staffBottom = staffTop + lineGap * 4; // 84
+      const leftPad = 18;
+      const clefSpace = 66;
+      const barWidth = 128;
+      const totalW = leftPad + clefSpace + totalBars * barWidth + 24;
+
+      const barNotePatterns = [
+        [{ dx: 0.22, y: 74, type: 'crotchet' }, { dx: 0.48, y: 69, type: 'crotchet' }, { dx: 0.74, y: 64, type: 'minim' }],
+        [{ dx: 0.20, y: 64, type: 'crotchet' }, { dx: 0.42, y: 59, type: 'crotchet' }, { dx: 0.64, y: 54, type: 'crotchet' }, { dx: 0.84, y: 59, type: 'crotchet' }],
+        [{ dx: 0.24, y: 69, type: 'minim' },    { dx: 0.60, y: 74, type: 'crotchet' }, { dx: 0.82, y: 79, type: 'crotchet' }],
+        [{ dx: 0.22, y: 59, type: 'crotchet' }, { dx: 0.48, y: 64, type: 'crotchet' }, { dx: 0.74, y: 74, type: 'minim' }]
+      ];
+
+      let svg = `<svg viewBox="0 0 ${totalW} 126" class="w-full h-auto bg-white rounded-2xl border border-slate-200 shadow-inner select-none" aria-label="Repeat Sign Score Puzzle">`;
+      const endX = leftPad + clefSpace + totalBars * barWidth;
+
+      // Subtle shaded backdrop for repeated bars
+      const repStart = puzzle.startRepeatBar || 1;
+      const repEnd = puzzle.endRepeatBar || totalBars;
+      const shadeX = leftPad + clefSpace + (repStart - 1) * barWidth;
+      const shadeW = (repEnd - repStart + 1) * barWidth;
+      svg += `<rect x="${shadeX}" y="${staffTop - 4}" width="${shadeW}" height="${staffBottom - staffTop + 8}" rx="6" fill="#eff6ff"/>`;
+
+      // 5 Staff Lines
+      for (let l = 0; l < 5; l++) {
+        const y = staffTop + l * lineGap;
+        svg += `<line x1="${leftPad}" y1="${y}" x2="${endX}" y2="${y}" stroke="#334155" stroke-width="1.3"/>`;
+      }
+
+      // Opening Barline, Treble Clef & 4/4
+      svg += `<line x1="${leftPad}" y1="${staffTop}" x2="${leftPad}" y2="${staffBottom}" stroke="#0f172a" stroke-width="2"/>`;
+      svg += `<text x="${leftPad + 6}" y="${staffBottom + 4}" font-size="56" font-family="serif" fill="#0f172a">&#119070;</text>`;
+      svg += `<text x="${leftPad + 48}" y="${staffTop + 17}" font-size="18" font-weight="900" font-family="serif" fill="#0f172a" text-anchor="middle">4</text>`;
+      svg += `<text x="${leftPad + 48}" y="${staffTop + 37}" font-size="18" font-weight="900" font-family="serif" fill="#0f172a" text-anchor="middle">4</text>`;
+
+      for (let b = 1; b <= totalBars; b++) {
+        const bx = leftPad + clefSpace + (b - 1) * barWidth;
+        const bEndX = bx + barWidth;
+        const hasStartRep = puzzle.startRepeatBar === b;
+        const hasEndRep = puzzle.endRepeatBar === b;
+
+        // Bar Number Pill
+        svg += `<rect x="${bx + barWidth / 2 - 22}" y="98" width="44" height="19" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>`;
+        svg += `<text x="${bx + barWidth / 2}" y="111" fill="#334155" font-size="10.5" font-weight="900" text-anchor="middle">Bar ${b}</text>`;
+
+        // Start Repeat Sign (||:) at left edge of this bar
+        if (hasStartRep) {
+          svg += `<line x1="${bx + 2}" y1="${staffTop}" x2="${bx + 2}" y2="${staffBottom}" stroke="#4f46e5" stroke-width="5"/>`;
+          svg += `<line x1="${bx + 9}" y1="${staffTop}" x2="${bx + 9}" y2="${staffBottom}" stroke="#4f46e5" stroke-width="1.8"/>`;
+          svg += `<circle cx="${bx + 17}" cy="${staffTop + 15}" r="3" fill="#4f46e5"/>`;
+          svg += `<circle cx="${bx + 17}" cy="${staffTop + 25}" r="3" fill="#4f46e5"/>`;
+          svg += `<text x="${bx + 10}" y="28" fill="#4f46e5" font-size="9.5" font-weight="900" text-anchor="middle">START</text>`;
+        }
+
+        // Notes inside this bar
+        const noteStart = hasStartRep ? bx + 24 : bx + 8;
+        const noteW = barWidth - (hasStartRep ? 24 : 8) - (hasEndRep ? 24 : 8);
+        const pattern = barNotePatterns[(b - 1) % barNotePatterns.length];
+        pattern.forEach(n => {
+          const nx = noteStart + n.dx * noteW;
+          const ny = n.y;
+          const stemUp = ny >= 64;
+          if (n.type === 'minim') {
+            svg += `<ellipse cx="${nx}" cy="${ny}" rx="5.5" ry="4" transform="rotate(-18 ${nx} ${ny})" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>`;
+          } else {
+            svg += `<ellipse cx="${nx}" cy="${ny}" rx="5.5" ry="4" transform="rotate(-18 ${nx} ${ny})" fill="#0f172a"/>`;
+          }
+          if (stemUp) svg += `<line x1="${nx + 5}" y1="${ny}" x2="${nx + 5}" y2="${ny - 25}" stroke="#0f172a" stroke-width="1.6"/>`;
+          else svg += `<line x1="${nx - 5}" y1="${ny}" x2="${nx - 5}" y2="${ny + 25}" stroke="#0f172a" stroke-width="1.6"/>`;
+        });
+
+        // Right Barline: End Repeat Sign (:||), Final Double Barline, or Single Barline
+        if (hasEndRep) {
+          svg += `<circle cx="${bEndX - 17}" cy="${staffTop + 15}" r="3" fill="#e11d48"/>`;
+          svg += `<circle cx="${bEndX - 17}" cy="${staffTop + 25}" r="3" fill="#e11d48"/>`;
+          svg += `<line x1="${bEndX - 9}" y1="${staffTop}" x2="${bEndX - 9}" y2="${staffBottom}" stroke="#e11d48" stroke-width="1.8"/>`;
+          svg += `<line x1="${bEndX - 2}" y1="${staffTop}" x2="${bEndX - 2}" y2="${staffBottom}" stroke="#e11d48" stroke-width="5"/>`;
+          svg += `<text x="${bEndX - 10}" y="28" fill="#e11d48" font-size="9.5" font-weight="900" text-anchor="middle">REPEAT</text>`;
+        } else if (b === totalBars) {
+          svg += `<line x1="${bEndX - 6}" y1="${staffTop}" x2="${bEndX - 6}" y2="${staffBottom}" stroke="#0f172a" stroke-width="1.4"/>`;
+          svg += `<line x1="${bEndX}" y1="${staffTop}" x2="${bEndX}" y2="${staffBottom}" stroke="#0f172a" stroke-width="4.2"/>`;
+        } else {
+          svg += `<line x1="${bEndX}" y1="${staffTop}" x2="${bEndX}" y2="${staffBottom}" stroke="#334155" stroke-width="1.4"/>`;
+        }
+      }
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    let repeatNavState = { round: 1, totalRounds: 5, score: 0, queue: [], current: null, choices: [], answered: false, lastCorrect: false, completed: false };
+
+    function setupRepeatNavRound() {
+      const st = repeatNavState;
+      st.current = st.queue[st.round - 1] || repeatSignNavPuzzles[0];
+      st.choices = [st.current.correct, ...st.current.wrong].sort(() => Math.random() - 0.5);
+      st.answered = false;
+      st.lastCorrect = false;
+    }
+
+    function mountEmbeddedRepeatSignGame(target) {
+      if (!target) target = document.getElementById('embedded-tool-container');
+      if (!target) return;
+      const q = [...repeatSignNavPuzzles].sort(() => Math.random() - 0.5);
+      repeatNavState = { round: 1, totalRounds: q.length, score: 0, queue: q, current: null, choices: [], answered: false, lastCorrect: false, completed: false };
+      setupRepeatNavRound();
+      renderRepeatSignGameUI(target);
+    }
+
+    function guessRepeatNavPath(choice) {
+      const st = repeatNavState;
+      if (st.answered || st.completed) return;
+      st.answered = true;
+      st.lastCorrect = (st.current.correct === choice);
+      if (st.lastCorrect) {
+        st.score++;
+        addTokens(1);
+        playTonePitch(659.25, 0.2, 0.34, 'triangle');
+      } else {
+        playTonePitch(155.56, 0.25, 0.3, 'sawtooth');
+      }
+      renderRepeatSignGameUI();
+    }
+
+    function nextRepeatNavRound() {
+      const st = repeatNavState;
+      if (st.round < st.totalRounds) {
+        st.round++;
+        setupRepeatNavRound();
+      } else {
+        st.completed = true;
+        showAppModal('Repeat Signs Mastered!', `You navigated ${st.score}/${st.totalRounds} repeat roadmaps and earned +${st.score} Tokens!`, st.score >= 3);
+      }
+      renderRepeatSignGameUI();
+    }
+
+    function renderRepeatSignGameUI(target) {
+      if (!target) target = document.getElementById('embedded-tool-container');
+      if (!target) return;
+      const st = repeatNavState;
+
+      target.innerHTML = `
+        <div class="bg-slate-900 p-6 sm:p-8 rounded-3xl text-white space-y-5 border border-slate-800">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <span class="text-[11px] font-black uppercase tracking-widest text-sky-400">Structure Level 1 • 5-Round Score Navigation • +1 Token Each</span>
+              <h3 class="text-xl font-black">Repeat Signs Navigator</h3>
+              <p class="text-xs text-slate-300 mt-1">Read the musical score below and choose the exact order of bars played!</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-3 py-1 rounded-xl bg-indigo-950 border border-indigo-700 text-xs font-black text-indigo-200">Round ${st.round} / ${st.totalRounds}</span>
+              <span class="px-3 py-1 rounded-xl bg-emerald-950 border border-emerald-700 text-xs font-black text-emerald-300">+${st.score} Tokens</span>
+            </div>
+          </div>
+
+          ${st.completed ? `
+            <div class="p-6 rounded-2xl bg-emerald-950/60 border border-emerald-500 text-center space-y-3">
+              <h4 class="text-xl font-black text-emerald-300">Repeat Signs Complete!</h4>
+              <p class="text-xs text-slate-200">You scored <strong>${st.score} / ${st.totalRounds}</strong> and earned <strong>+${st.score} Tokens</strong>!</p>
+              <button type="button" onclick="mountEmbeddedRepeatSignGame(document.getElementById('embedded-tool-container'))" class="px-5 py-2.5 bg-emerald-400 text-slate-950 font-black rounded-xl text-xs">Play Again</button>
+            </div>
+          ` : `
+            <div class="p-4 sm:p-6 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+              <div class="text-[10px] font-black uppercase tracking-widest text-amber-300 text-center">Trace the Repeat Signs in This Score</div>
+              <div class="overflow-x-auto">${createRepeatSignScoreSVG(st.current)}</div>
+              <div class="text-[11px] font-bold text-slate-400 text-center">${st.current.title}</div>
+            </div>
+
+            ${st.answered ? `
+              <div class="p-4 rounded-2xl border ${st.lastCorrect ? 'bg-emerald-950/70 border-emerald-500 text-emerald-200' : 'bg-rose-950/70 border-rose-500 text-rose-200'} flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs font-bold">${st.lastCorrect ? '✓ Spot on (+1 Token)!' : `✗ Not quite — the correct bar order is <strong>${st.current.correct}</strong>.`}</span>
+                <button type="button" onclick="nextRepeatNavRound()" class="px-4 py-2 bg-white text-slate-950 font-black rounded-xl text-xs shrink-0">${st.round < st.totalRounds ? 'Next Score →' : 'Finish'}</button>
+              </div>
+            ` : ''}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${st.choices.map(c => `
+                <button type="button" onclick="guessRepeatNavPath('${c}')" ${st.answered ? 'disabled' : ''} class="p-4 rounded-2xl border-2 font-black text-sm transition-all ${
+                  st.answered && c === st.current.correct ? 'border-emerald-400 bg-emerald-950/60 text-emerald-200' :
+                  st.answered ? 'border-slate-700 bg-slate-800 opacity-50' : 'border-slate-600 bg-slate-800 hover:border-sky-400 hover:bg-slate-700'
+                }">${c}</button>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
     function mountEmbeddedVoltaBracketGame(target) {
       mountSimpleConceptQuiz(target, '1st & 2nd Time Bars Navigator', 'Structure Level 1 • +1 Token Each', [
         { prompt: 'On the SECOND pass through a repeated section with 1st and 2nd time bars, you:', options: ['Skip the 1st time bar and jump straight to the 2nd time bar', 'Play the 1st time bar twice', 'Stop before the 2nd time bar'], correct: 0 }

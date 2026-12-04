@@ -2145,47 +2145,165 @@
     // Quick interactive quiz helper for restored lesson labs
     function mountSimpleConceptQuiz(target, title, badge, items, onHear) {
       if (!target) return;
-      let idx = 0, score = 0, answered = false;
-      const deck = [...items].sort(() => Math.random() - 0.5);
+
+      // Fisher-Yates shuffle helper for unbiased randomization
+      const shuffleArr = (arr) => {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+
+      // Shuffle questions and randomize every question's option positions
+      let lastCorrectSlot = -1;
+      const deck = shuffleArr(items).map((item) => {
+        const tagged = item.options.map((text, oIdx) => ({ text, isCorrect: oIdx === item.correct }));
+        const shuffledOpts = shuffleArr(tagged);
+        let correctSlot = shuffledOpts.findIndex(o => o.isCorrect);
+
+        // Avoid repeating the exact same box corner on consecutive questions
+        if (shuffledOpts.length > 2 && correctSlot === lastCorrectSlot) {
+          const swapSlot = (correctSlot + 1 + Math.floor(Math.random() * (shuffledOpts.length - 1))) % shuffledOpts.length;
+          [shuffledOpts[correctSlot], shuffledOpts[swapSlot]] = [shuffledOpts[swapSlot], shuffledOpts[correctSlot]];
+          correctSlot = swapSlot;
+        }
+        lastCorrectSlot = correctSlot;
+
+        return {
+          ...item,
+          options: shuffledOpts.map(o => o.text),
+          correct: correctSlot
+        };
+      });
+
+      let idx = 0, score = 0, answered = false, chosenIdx = -1, lastCorrect = false;
+      let roundStartTime = performance.now();
+      let audioPlayed = !onHear;
+      let statusNote = '';
+
       const draw = () => {
         const cur = deck[idx];
         const done = idx >= deck.length;
         target.innerHTML = `
           <div class="bg-slate-900 p-6 sm:p-8 rounded-3xl text-white space-y-5 border border-slate-800">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div><span class="text-[11px] font-black uppercase tracking-widest text-amber-400">${badge}</span><h3 class="text-xl font-black">${title}</h3></div>
-              <span class="px-3 py-1 rounded-xl bg-emerald-950 border border-emerald-700 text-xs font-black text-emerald-300">+${score} Tokens</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+              <div>
+                <span class="text-[11px] font-black uppercase tracking-widest text-amber-400">${badge}</span>
+                <h3 class="text-xl font-black">${title}</h3>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                ${!done ? `<span class="px-3 py-1 rounded-xl bg-indigo-950 border border-indigo-700 text-xs font-black text-indigo-200">Q${idx + 1} / ${deck.length}</span>` : ''}
+                <span class="px-3 py-1 rounded-xl bg-emerald-950 border border-emerald-700 text-xs font-black text-emerald-300">+${score} Token${score === 1 ? '' : 's'}</span>
+              </div>
             </div>
             ${done ? `
               <div class="p-6 rounded-2xl bg-emerald-950/60 border border-emerald-500 text-center space-y-3">
                 <h4 class="text-xl font-black text-emerald-300">Activity Complete!</h4>
-                <p class="text-xs text-slate-200">You scored <strong>${score} / ${deck.length}</strong> (+${score} Tokens)!</p>
-                <button type="button" id="sq-replay" class="px-5 py-2.5 bg-emerald-400 text-slate-950 font-black rounded-xl text-xs">Play Again</button>
+                <p class="text-xs text-slate-200">You scored <strong>${score} / ${deck.length}</strong> and earned <strong>+${score} Token${score === 1 ? '' : 's'}</strong>!</p>
+                <button type="button" id="sq-replay" class="px-5 py-2.5 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black rounded-xl text-xs">Play Again</button>
               </div>
             ` : `
               <div class="p-5 rounded-2xl bg-slate-800/80 border border-slate-700 text-center space-y-3">
                 <div class="text-base font-black text-white">${cur.prompt}</div>
-                ${onHear ? `<button type="button" id="sq-hear" class="px-5 py-2 bg-amber-400 text-slate-950 font-black rounded-xl text-xs"><i class="fa-solid fa-volume-high mr-1"></i> Hear Audio</button>` : ''}
+                ${onHear ? `
+                  <button type="button" id="sq-hear" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs shadow">
+                    <i class="fa-solid fa-volume-high mr-1.5"></i> ${audioPlayed ? 'Replay Audio' : 'Hear Audio First'}
+                  </button>
+                ` : ''}
               </div>
+
+              ${statusNote ? `<div class="text-center text-xs font-black text-amber-300">${statusNote}</div>` : ''}
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${cur.options.map((opt, oIdx) => `<button type="button" data-sq-opt="${oIdx}" class="p-4 rounded-2xl border-2 border-slate-600 bg-slate-800 hover:border-amber-400 font-black text-sm transition-all">${opt}</button>`).join('')}
+                ${cur.options.map((opt, oIdx) => {
+                  let cls = 'border-slate-600 bg-slate-800 hover:border-amber-400 hover:bg-slate-700 text-white';
+                  if (answered) {
+                    if (oIdx === cur.correct) cls = 'border-emerald-400 bg-emerald-950/80 text-emerald-200';
+                    else if (oIdx === chosenIdx) cls = 'border-rose-500 bg-rose-950/80 text-rose-200';
+                    else cls = 'border-slate-700 bg-slate-800/60 text-slate-400 opacity-50';
+                  }
+                  return `<button type="button" data-sq-opt="${oIdx}" ${answered ? 'disabled' : ''} class="p-4 rounded-2xl border-2 font-black text-sm transition-all ${cls}">${opt}</button>`;
+                }).join('')}
               </div>
+
+              ${answered ? `
+                <div class="p-4 rounded-2xl border ${lastCorrect ? 'bg-emerald-950/70 border-emerald-500 text-emerald-200' : 'bg-rose-950/70 border-rose-500 text-rose-200'} flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <span class="text-xs font-bold">${lastCorrect ? '✓ Spot on! (+1 Token)' : `✗ Not quite — the correct answer is: <strong>${cur.options[cur.correct]}</strong>.`}</span>
+                  <button type="button" id="sq-next" class="px-5 py-2.5 bg-white hover:bg-slate-100 text-slate-950 font-black rounded-xl text-xs shrink-0 shadow">
+                    ${idx < deck.length - 1 ? 'Next Question →' : 'Finish'}
+                  </button>
+                </div>
+              ` : ''}
             `}
           </div>`;
+
         if (done) {
           const r = target.querySelector('#sq-replay');
-          if (r) r.onclick = () => mountSimpleConceptQuiz(target, title, badge, items, onHear);
+          if (r) {
+            r.onkeydown = (e) => { if (e.key === 'Enter' || e.code === 'Space') e.preventDefault(); };
+            r.onclick = () => { r.blur(); mountSimpleConceptQuiz(target, title, badge, items, onHear); };
+          }
         } else {
           const h = target.querySelector('#sq-hear');
-          if (h && onHear) h.onclick = () => onHear(cur);
+          if (h && onHear) {
+            h.onkeydown = (e) => { if (e.key === 'Enter' || e.code === 'Space') e.preventDefault(); };
+            h.onclick = () => {
+              h.blur();
+              if (!audioPlayed) {
+                audioPlayed = true;
+                roundStartTime = performance.now();
+                statusNote = '';
+                draw();
+              }
+              onHear(cur);
+            };
+          }
+
+          const nextBtn = target.querySelector('#sq-next');
+          if (nextBtn) {
+            nextBtn.onkeydown = (e) => { if (e.key === 'Enter' || e.code === 'Space') e.preventDefault(); };
+            nextBtn.onclick = () => {
+              nextBtn.blur();
+              idx++;
+              answered = false;
+              chosenIdx = -1;
+              lastCorrect = false;
+              audioPlayed = !onHear;
+              statusNote = '';
+              roundStartTime = performance.now();
+              draw();
+            };
+          }
+
           target.querySelectorAll('[data-sq-opt]').forEach(btn => {
+            btn.onkeydown = (e) => { if (e.key === 'Enter' || e.code === 'Space') e.preventDefault(); };
             btn.onclick = () => {
+              btn.blur();
               if (answered) return;
+              if (onHear && !audioPlayed) {
+                statusNote = '🔊 Click "Hear Audio First" before choosing an answer!';
+                draw();
+                return;
+              }
+              if (performance.now() - roundStartTime < 850) {
+                statusNote = '⏳ Take a moment to read the question before answering!';
+                draw();
+                return;
+              }
               answered = true;
-              const chosen = Number(btn.getAttribute('data-sq-opt'));
-              if (chosen === cur.correct) { score++; addTokens(1); playTonePitch(659.25, 0.2, 0.34, 'triangle'); btn.classList.add('border-emerald-400', 'bg-emerald-950'); }
-              else { playTonePitch(155.56, 0.25, 0.3, 'sawtooth'); btn.classList.add('border-rose-500', 'bg-rose-950'); }
-              setTimeout(() => { idx++; answered = false; draw(); }, 750);
+              statusNote = '';
+              chosenIdx = Number(btn.getAttribute('data-sq-opt'));
+              lastCorrect = (chosenIdx === cur.correct);
+              if (lastCorrect) {
+                score++;
+                addTokens(1);
+                playTonePitch(659.25, 0.2, 0.34, 'triangle');
+              } else {
+                playTonePitch(155.56, 0.25, 0.3, 'sawtooth');
+              }
+              draw();
             };
           });
         }
